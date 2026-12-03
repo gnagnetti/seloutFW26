@@ -50,8 +50,8 @@ import { t } from './utils/i18n';
 import { exportCatalogPdf } from './utils/pdfExport';
 
 const CUSTOM_GROUPS_KEY = 'ls-fw26-custom-store-groups-v1';
-const OVERRIDES_KEY = 'ls-fw26-store-overrides-v5';
-const STALE_OVERRIDE_KEYS = ['ls-fw26-store-overrides-v4', 'ls-fw26-store-overrides-v3', 'ls-fw26-store-overrides-v2', 'ls-fw26-sellout-overrides-v1'];
+const OVERRIDES_KEY = 'ls-fw26-store-overrides-v6';
+const STALE_OVERRIDE_KEYS = ['ls-fw26-store-overrides-v5', 'ls-fw26-store-overrides-v4', 'ls-fw26-store-overrides-v3', 'ls-fw26-store-overrides-v2', 'ls-fw26-sellout-overrides-v1'];
 
 interface StoreOverridesV2 {
   ordersByStore?: Record<string, ParsedJoorOrderRow[]>;

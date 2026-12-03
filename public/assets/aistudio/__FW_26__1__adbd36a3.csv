@@ -1,0 +1,1026 @@
+﻿Номенклатура торговая марка;;;;;;;Возврат от покупателя;Поступление товаров;Продажа в розницу;Остаток;Процент реализации
+Фото;;;Номенклатура, Модель, Направление стиля, Фактура;Номенклатура артикул;Характеристика;Размер;Приход;Приход;Расход;;
+;;;;;;;Количество;Количество;Количество;Количество;Количество
+LUISA SPAGNOLI;;;;;;;18;2.190;818;1.390;36%
+;;;ЖЕНСКАЯ, , ,;;;;18;2.190;818;1.390;36%
+;;;01. ОДЕЖДА, , ,;;;;15;1.961;690;1.286;34%
+;;;01. ВЕРХНЯЯ ОДЕЖДА, , ,;;;;1;184;56;129;30%
+;;;01. ПАЛЬТО, , ,;;;;1;48;15;34;29%
+;;;ДЛИННЫЕ, , ,;;;;1;34;8;27;21%
+;;;Пальто LUISA SPAGNOLI, , ,;;;;;10;2;8;20%
+;;;Пальто LUISA SPAGNOLI, , ,;Segnalibro 226;Серый;L;;3;0;3;%
+;;;Пальто LUISA SPAGNOLI, , ,;Segnalibro 226;Серый;M;;4;1;3;25%
+;;;Пальто LUISA SPAGNOLI, , ,;Segnalibro 226;Серый;S;;3;1;2;33%
+;;;Пальто LUISA SPAGNOLI, , ,;;;;;10;2;8;20%
+;;;Пальто LUISA SPAGNOLI, , ,;Scolpito 226;Черный;L;;3;1;2;33%
+;;;Пальто LUISA SPAGNOLI, , ,;Scolpito 226;Черный;M;;3;1;2;33%
+;;;Пальто LUISA SPAGNOLI, , ,;Scolpito 226;Черный;S;;2;0;2;%
+;;;Пальто LUISA SPAGNOLI, , ,;Scolpito 226;Черный;XL;;2;0;2;%
+;;;Пальто LUISA SPAGNOLI, , ,;;;;;7;2;5;29%
+;;;Пальто LUISA SPAGNOLI, , ,;Sindi 226;Бежевый;L;;2;1;1;50%
+;;;Пальто LUISA SPAGNOLI, , ,;Sindi 226;Бежевый;M;;3;1;2;33%
+;;;Пальто LUISA SPAGNOLI, , ,;Sindi 226;Бежевый;S;;2;0;2;%
+;;;Шуба LUISA SPAGNOLI, , ,;;;;1;7;2;6;14%
+;;;Шуба LUISA SPAGNOLI, , ,;Supporre 226;;;1;0;0;1;%
+;;;Шуба LUISA SPAGNOLI, , ,;Supporre 226;Коричневый;L;;2;1;1;50%
+;;;Шуба LUISA SPAGNOLI, , ,;Supporre 226;Коричневый;M;;3;1;2;33%
+;;;Шуба LUISA SPAGNOLI, , ,;Supporre 226;Коричневый;S;;2;0;2;%
+;;;ПОЛУПАЛЬТО, , ,;;;;;14;7;7;50%
+;;;Пальто LUISA SPAGNOLI, , ,;;;;;8;1;7;13%
+;;;Пальто LUISA SPAGNOLI, , ,;Splitter 226;Серый;L;;2;1;1;50%
+;;;Пальто LUISA SPAGNOLI, , ,;Splitter 226;Серый;M;;4;0;4;%
+;;;Пальто LUISA SPAGNOLI, , ,;Splitter 226;Серый;S;;2;0;2;%
+;;;Пальто LUISA SPAGNOLI, , ,;;;;;6;6;;100%
+;;;Пальто LUISA SPAGNOLI, , ,;Situazione 226;Серый;L;;2;2;;100%
+;;;Пальто LUISA SPAGNOLI, , ,;Situazione 226;Серый;M;;2;2;;100%
+;;;Пальто LUISA SPAGNOLI, , ,;Situazione 226;Серый;S;;1;1;;100%
+;;;Пальто LUISA SPAGNOLI, , ,;Situazione 226;Серый;XL;;1;1;;100%
+;;;02. ДЕМИСЕЗОННЫЕ КУРТКИ, , ,;;;;;25;16;9;64%
+;;;БАЗА, , ,;;;;;2;1;1;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Saturnio 226;Коричневый;;;2;1;1;50%
+;;;КОРОТКИЕ, , ,;;;;;23;15;8;65%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;23;15;8;65%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Бордовый;L;;3;1;2;33%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Бордовый;M;;3;3;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Бордовый;S;;2;2;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Бордовый;XL;;2;1;1;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Синий;L;;4;2;2;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Синий;M;;5;3;2;60%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Синий;S;;2;2;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Statuetta 226;Синий;XL;;2;1;1;50%
+;;;04. ПЛАЩИ И ТРЕНЧИ, , ,;;;;;10;2;8;20%
+;;;Тренч LUISA SPAGNOLI, , ,;;;;;10;2;8;20%
+;;;Тренч LUISA SPAGNOLI, , ,;Sigle 226;Бежевый;L;;3;1;2;33%
+;;;Тренч LUISA SPAGNOLI, , ,;Sigle 226;Бежевый;M;;4;0;4;%
+;;;Тренч LUISA SPAGNOLI, , ,;Sigle 226;Бежевый;S;;3;1;2;33%
+;;;06. ПАРКИ, , ,;;;;;20;7;13;35%
+;;;ПАРКИ, , ,;;;;;20;7;13;35%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;20;7;13;35%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Серый;L;;3;2;1;67%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Серый;M;;3;1;2;33%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Серый;S;;2;0;2;%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Серый;XL;;2;0;2;%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Синий;L;;3;1;2;33%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Синий;M;;3;1;2;33%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Синий;S;;2;1;1;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Strumento 226;Синий;XL;;2;1;1;50%
+;;;07. ПУХОВИКИ И ЗИМНИЕ КУРТКИ, , ,;;;;;75;13;62;17%
+;;;БАЗА, , ,;;;;;33;3;30;9%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;22;0;22;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Серый;L;;5;0;5;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Серый;M;;5;0;5;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Серый;S;;3;0;3;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Серый;XL;;3;0;3;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Черный;L;;2;0;2;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Черный;M;;2;0;2;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Черный;S;;1;0;1;%
+;;;Куртка LUISA SPAGNOLI, , ,;Scoprire 226;Черный;XL;;1;0;1;%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;11;3;8;27%
+;;;Куртка LUISA SPAGNOLI, , ,;Soresina 226;Черный;L;;3;1;2;33%
+;;;Куртка LUISA SPAGNOLI, , ,;Soresina 226;Черный;M;;4;1;3;25%
+;;;Куртка LUISA SPAGNOLI, , ,;Soresina 226;Черный;S;;2;1;1;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Soresina 226;Черный;XL;;2;0;2;%
+;;;ДЛИННЫЕ, , ,;;;;;42;10;32;24%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;29;8;21;28%
+;;;Куртка LUISA SPAGNOLI, , ,;Summit 226;Темно-коричневый;L;;7;0;7;%
+;;;Куртка LUISA SPAGNOLI, , ,;Summit 226;Темно-коричневый;M;;5;1;4;20%
+;;;Куртка LUISA SPAGNOLI, , ,;Summit 226;Темно-коричневый;S;;3;3;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Summit 226;Черный;L;;6;1;5;17%
+;;;Куртка LUISA SPAGNOLI, , ,;Summit 226;Черный;M;;5;1;4;20%
+;;;Куртка LUISA SPAGNOLI, , ,;Summit 226;Черный;S;;3;2;1;67%
+;;;Пуховик LUISA SPAGNOLI, , ,;;;;;13;2;11;15%
+;;;Пуховик LUISA SPAGNOLI, , ,;Stromboli 226;Светло-коричневый;L;;4;0;4;%
+;;;Пуховик LUISA SPAGNOLI, , ,;Stromboli 226;Светло-коричневый;M;;5;1;4;20%
+;;;Пуховик LUISA SPAGNOLI, , ,;Stromboli 226;Светло-коричневый;S;;2;1;1;50%
+;;;Пуховик LUISA SPAGNOLI, , ,;Stromboli 226;Светло-коричневый;XL;;2;0;2;%
+;;;08. ПОНЧО, НАКИДКИ, , ,;;;;;6;3;3;50%
+;;;Накидка LUISA SPAGNOLI, , ,;Rivolo 226;Светло-коричневый;;;6;3;3;50%
+;;;02. ДУБЛЕНКИ, , ,;;;;;11;3;8;27%
+;;;01. ДУБЛЕНКИ, , ,;;;;;11;3;8;27%
+;;;Дубленка LUISA SPAGNOLI, , ,;;;;;11;3;8;27%
+;;;Дубленка LUISA SPAGNOLI, , ,;Socio 226;Коричневый;L;;3;2;1;67%
+;;;Дубленка LUISA SPAGNOLI, , ,;Socio 226;Коричневый;M;;4;0;4;%
+;;;Дубленка LUISA SPAGNOLI, , ,;Socio 226;Коричневый;S;;4;1;3;25%
+;;;04. КОЖАНАЯ ОДЕЖДА, , ,;;;;1;53;16;38;28%
+;;;02. КУРТКИ КОЖАНЫЕ, , ,;;;;;20;10;10;50%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;5;5;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Scanio 226;Коричневый;L;;2;2;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Scanio 226;Коричневый;M;;2;2;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;Scanio 226;Коричневый;S;;1;1;;100%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;10;3;7;30%
+;;;Куртка LUISA SPAGNOLI, , ,;Sportivo 226;Коричневый;L;;3;0;3;%
+;;;Куртка LUISA SPAGNOLI, , ,;Sportivo 226;Коричневый;M;;4;1;3;25%
+;;;Куртка LUISA SPAGNOLI, , ,;Sportivo 226;Коричневый;S;;3;2;1;67%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;5;2;3;40%
+;;;Куртка LUISA SPAGNOLI, , ,;Spareggio 226;Коричневый;L;;2;1;1;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Spareggio 226;Коричневый;M;;2;0;2;%
+;;;Куртка LUISA SPAGNOLI, , ,;Spareggio 226;Коричневый;S;;1;1;;100%
+;;;04. ЖАКЕТЫ КОЖАНЫЕ, , ,;;;;;10;4;6;40%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;10;4;6;40%
+;;;Жакет LUISA SPAGNOLI, , ,;Solarita 226;Коричневый;40;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Solarita 226;Коричневый;42;;3;1;2;33%
+;;;Жакет LUISA SPAGNOLI, , ,;Solarita 226;Коричневый;44;;3;0;3;%
+;;;Жакет LUISA SPAGNOLI, , ,;Solarita 226;Коричневый;46;;3;3;;100%
+;;;06. ЮБКИ КОЖАНЫЕ, , ,;;;;1;23;2;22;4%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;1;6;1;6;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fabula 226;Черный;L;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fabula 226;Черный;M;1;2;1;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fabula 226;Черный;S;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fabula 226;Черный;XS;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;10;0;10;%
+;;;Юбка LUISA SPAGNOLI, , ,;FeniceB 226;Коричневый;40;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;FeniceB 226;Коричневый;42;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;FeniceB 226;Коричневый;44;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;FeniceB 226;Коричневый;46;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;7;1;6;14%
+;;;Юбка LUISA SPAGNOLI, , ,;Fidente 226;Коричневый;42;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Fidente 226;Коричневый;44;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fidente 226;Коричневый;46;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fidente 226;Коричневый;48;;1;0;1;%
+;;;05. ТРИКОТАЖ ВЯЗАНЫЙ, , ,;;;;8;733;271;470;36%
+;;;01. СВИТЕРЫ, , ,;;;;;92;19;73;21%
+;;;СВИТЕРЫ-ВОДОЛАЗКИ, , ,;;;;;92;19;73;21%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;26;5;21;19%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Коричневый;L;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Коричневый;M;;4;1;3;25%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Коричневый;S;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Коричневый;XL;;1;0;1;%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Молочный;L;;5;1;4;20%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Молочный;M;;6;3;3;50%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Молочный;S;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;CapreseB 226;Молочный;XL;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;14;0;14;%
+;;;Свитер LUISA SPAGNOLI, , ,;Cufra 226;Бежевый;L;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;Cufra 226;Бежевый;M;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;Cufra 226;Бежевый;S;;1;0;1;%
+;;;Свитер LUISA SPAGNOLI, , ,;Cufra 226;Черный;L;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;Cufra 226;Черный;M;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;Cufra 226;Черный;S;;1;0;1;%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;23;4;19;17%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Молочный;L;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Молочный;M;;4;2;2;50%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Молочный;XL;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Серый;L;;4;1;3;25%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Серый;M;;5;1;4;20%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Серый;S;;3;0;3;%
+;;;Свитер LUISA SPAGNOLI, , ,;Maestosita 226;Серый;XL;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;16;4;12;25%
+;;;Свитер LUISA SPAGNOLI, , ,;Magnesite 226;Коричневый;L;;7;3;4;43%
+;;;Свитер LUISA SPAGNOLI, , ,;Magnesite 226;Коричневый;M;;6;0;6;%
+;;;Свитер LUISA SPAGNOLI, , ,;Magnesite 226;Коричневый;S;;3;1;2;33%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;9;4;5;44%
+;;;Свитер LUISA SPAGNOLI, , ,;Murcia 226;Серый;L;;2;1;1;50%
+;;;Свитер LUISA SPAGNOLI, , ,;Murcia 226;Серый;M;;3;2;1;67%
+;;;Свитер LUISA SPAGNOLI, , ,;Murcia 226;Серый;S;;1;1;;100%
+;;;Свитер LUISA SPAGNOLI, , ,;Murcia 226;Черный;L;;1;0;1;%
+;;;Свитер LUISA SPAGNOLI, , ,;Murcia 226;Черный;M;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;4;2;2;50%
+;;;Свитер LUISA SPAGNOLI, , ,;Matri 226;Молочный;L;;1;0;1;%
+;;;Свитер LUISA SPAGNOLI, , ,;Matri 226;Молочный;M;;2;2;;100%
+;;;Свитер LUISA SPAGNOLI, , ,;Matri 226;Молочный;S;;1;0;1;%
+;;;03. КАРДИГАНЫ ТРИКОТАЖНЫЕ, , ,;;;;4;111;51;64;42%
+;;;КАРДИГАНЫ С МЕХОМ ТРИКОТАЖНЫЕ, , ,;;;;;20;4;16;20%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;;20;4;16;20%
+;;;Кардиган LUISA SPAGNOLI, , ,;Marsela 226;Белый;L;;3;0;3;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Marsela 226;Белый;M;;4;1;3;25%
+;;;Кардиган LUISA SPAGNOLI, , ,;Marsela 226;Белый;S;;3;0;3;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Marsela 226;Серый;L;;3;1;2;33%
+;;;Кардиган LUISA SPAGNOLI, , ,;Marsela 226;Серый;M;;4;1;3;25%
+;;;Кардиган LUISA SPAGNOLI, , ,;Marsela 226;Серый;S;;3;1;2;33%
+;;;КАРДИГАНЫ ТРИКОТАЖНЫЕ, , ,;;;;4;91;47;48;47%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;1;16;9;8;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Коричневый;L;;2;1;1;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Коричневый;M;1;2;2;1;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Коричневый;S;;1;0;1;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Коричневый;XL;;1;1;;100%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Серый;L;;3;0;3;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Серый;M;;3;2;1;67%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Серый;S;;2;2;;100%
+;;;Кардиган LUISA SPAGNOLI, , ,;Cuoricino 226;Серый;XL;;2;1;1;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;;40;23;17;58%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Бордовый;L;;4;3;1;75%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Бордовый;M;;6;4;2;67%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Бордовый;S;;4;2;2;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Розовый;M;;3;3;;100%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Розовый;S;;3;2;1;67%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Черный;L;;6;3;3;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Черный;M;;7;4;3;57%
+;;;Кардиган LUISA SPAGNOLI, , ,;Madira 226;Черный;S;;7;2;5;29%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;;3;0;3;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Menola 226;Коричневый;M;;2;0;2;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Menola 226;Коричневый;S;;1;0;1;%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;2;13;10;5;62%
+;;;Кардиган LUISA SPAGNOLI, , ,;Mity 226;Коричневый;L;;5;3;2;60%
+;;;Кардиган LUISA SPAGNOLI, , ,;Mity 226;Коричневый;M;1;5;3;3;40%
+;;;Кардиган LUISA SPAGNOLI, , ,;Mity 226;Коричневый;S;1;3;4;;100%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;1;19;5;15;21%
+;;;Кардиган LUISA SPAGNOLI, , ,;Modici 226;Молочный;L;;4;1;3;25%
+;;;Кардиган LUISA SPAGNOLI, , ,;Modici 226;Молочный;M;;5;0;5;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Modici 226;Молочный;S;1;3;2;2;33%
+;;;Кардиган LUISA SPAGNOLI, , ,;Modici 226;Черный;L;;2;0;2;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Modici 226;Черный;M;;3;1;2;33%
+;;;Кардиган LUISA SPAGNOLI, , ,;Modici 226;Черный;S;;2;1;1;50%
+;;;04. ПУЛОВЕРЫ ТРИКОТАЖНЫЕ, , ,;;;;1;181;81;101;44%
+;;;ПУЛОВЕРЫ ROUND-NECK, , ,;;;;1;65;22;44;32%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;29;12;17;41%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Коричневый;L;;5;2;3;40%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Коричневый;M;;5;0;5;%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Коричневый;S;;3;1;2;33%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Коричневый;XL;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Розовый;L;;5;3;2;60%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Розовый;M;;5;2;3;40%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Розовый;S;;2;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;MossaG 226;Розовый;XL;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;1;6;2;5;17%
+;;;Джемпер LUISA SPAGNOLI, , ,;Misterioso 226;Серый;L;1;1;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Misterioso 226;Серый;M;;3;0;3;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Misterioso 226;Серый;S;;2;0;2;%
+;;;Пуловер LUISA SPAGNOLI, , ,;;;;;30;8;22;27%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Бордовый;L;;5;2;3;40%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Бордовый;M;;6;1;5;17%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Бордовый;S;;3;1;2;33%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Бордовый;XL;;3;0;3;%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Молочный;L;;1;0;1;%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Молочный;M;;2;1;1;50%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Молочный;S;;1;0;1;%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Молочный;XL;;1;0;1;%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Темно-коричневый;L;;2;1;1;50%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Темно-коричневый;M;;2;1;1;50%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Темно-коричневый;S;;3;0;3;%
+;;;Пуловер LUISA SPAGNOLI, , ,;Macaria 226;Темно-коричневый;XL;;1;1;;100%
+;;;ПУЛОВЕРЫ ТРИКОТАЖНЫЕ ДРУГИЕ, , ,;;;;;57;29;28;51%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;29;24;5;83%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Белый;L;;2;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Белый;M;;5;5;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Белый;S;;5;5;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Розовый;L;;4;4;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Розовый;M;;4;1;3;25%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Розовый;S;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Розовый;XL;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Фиолетовый;L;;1;1;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Фиолетовый;M;;2;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Maggiolone 226;Фиолетовый;S;;2;2;;100%
+;;;Пуловер LUISA SPAGNOLI, , ,;;;;;28;5;23;18%
+;;;Пуловер LUISA SPAGNOLI, , ,;Capire 226;Бордовый;L;;4;2;2;50%
+;;;Пуловер LUISA SPAGNOLI, , ,;Capire 226;Бордовый;M;;4;1;3;25%
+;;;Пуловер LUISA SPAGNOLI, , ,;Capire 226;Бордовый;S;;4;1;3;25%
+;;;Пуловер LUISA SPAGNOLI, , ,;Capire 226;Серый;L;;5;1;4;20%
+;;;Пуловер LUISA SPAGNOLI, , ,;Capire 226;Серый;M;;6;0;6;%
+;;;Пуловер LUISA SPAGNOLI, , ,;Capire 226;Серый;S;;5;0;5;%
+;;;ПУЛОВЕРЫ-ВОДОЛАЗКА, , ,;;;;;26;11;15;42%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;18;3;15;17%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Серый;L;;4;1;3;25%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Серый;M;;4;1;3;25%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Серый;S;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Серый;XL;;2;0;2;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Черный;L;;2;0;2;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Черный;M;;2;0;2;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Черный;S;;1;0;1;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casistica 226;Черный;XL;;1;0;1;%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;8;8;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;ManosF 226;Коричневый;L;;2;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;ManosF 226;Коричневый;M;;3;3;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;ManosF 226;Коричневый;S;;2;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;ManosF 226;Коричневый;XL;;1;1;;100%
+;;;ПУЛОВЕРЫ-ПОЛО, , ,;;;;;33;19;14;56%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;20;15;5;75%
+;;;Джемпер LUISA SPAGNOLI, , ,;Marius 226;Коричневый;L;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Marius 226;Коричневый;M;;3;0;3;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Marius 226;Коричневый;S;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Marius 226;Серый;L;;3;3;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Marius 226;Серый;M;;5;5;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Marius 226;Серый;S;;5;5;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;13;4;9;25%
+;;;Джемпер LUISA SPAGNOLI, , ,;Morenita 226;Бордовый;L;;4;0;4;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Morenita 226;Бордовый;M;;4;2;2;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Morenita 226;Бордовый;S;;3;2;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Morenita 226;Бордовый;XL;;2;0;2;%
+;;;05. ЖИЛЕТ ТРИКОТАЖНЫЙ, , ,;;;;;27;10;17;37%
+;;;Жилет LUISA SPAGNOLI, , ,;;;;;11;9;2;82%
+;;;Жилет LUISA SPAGNOLI, , ,;Cinguettio 226;Серый;L;;3;2;1;67%
+;;;Жилет LUISA SPAGNOLI, , ,;Cinguettio 226;Серый;M;;5;4;1;80%
+;;;Жилет LUISA SPAGNOLI, , ,;Cinguettio 226;Серый;S;;3;3;;100%
+;;;Жилет LUISA SPAGNOLI, , ,;;;;;16;1;15;6%
+;;;Жилет LUISA SPAGNOLI, , ,;Cremina 226;Коричневый;L;;3;0;3;%
+;;;Жилет LUISA SPAGNOLI, , ,;Cremina 226;Коричневый;M;;4;0;4;%
+;;;Жилет LUISA SPAGNOLI, , ,;Cremina 226;Коричневый;S;;3;0;3;%
+;;;Жилет LUISA SPAGNOLI, , ,;Cremina 226;Молочный;L;;2;0;2;%
+;;;Жилет LUISA SPAGNOLI, , ,;Cremina 226;Молочный;M;;2;1;1;50%
+;;;Жилет LUISA SPAGNOLI, , ,;Cremina 226;Молочный;S;;2;0;2;%
+;;;06. ЮБКИ ТРИКОТАЖНЫЕ, , ,;;;;;22;5;17;23%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;22;5;17;23%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Бежевый;L;;5;1;4;20%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Бежевый;M;;6;2;4;33%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Бежевый;S;;3;1;2;33%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Бежевый;XL;;4;0;4;%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Серый;L;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Серый;M;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Серый;S;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Minia 226;Серый;XL;;1;0;1;%
+;;;07. ПЛАТЬЯ ТРИКОТАЖНЫЕ, , ,;;;;1;140;47;94;33%
+;;;ПЛАТЬЯ МИДИ ТРИКОТАЖ, , ,;;;;1;140;47;94;33%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;23;10;13;43%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Коричневый;L;;2;0;2;%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Коричневый;M;;3;3;;100%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Коричневый;S;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Серый;L;;4;0;4;%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Серый;M;;5;4;1;80%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Серый;S;;4;0;4;%
+;;;Платье LUISA SPAGNOLI, , ,;Mascal 226;Серый;XL;;3;2;1;67%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;28;4;24;14%
+;;;Платье LUISA SPAGNOLI, , ,;Masuria 226;Бордовый;L;;4;1;3;25%
+;;;Платье LUISA SPAGNOLI, , ,;Masuria 226;Бордовый;M;;6;1;5;17%
+;;;Платье LUISA SPAGNOLI, , ,;Masuria 226;Бордовый;S;;4;1;3;25%
+;;;Платье LUISA SPAGNOLI, , ,;Masuria 226;Черный;L;;4;0;4;%
+;;;Платье LUISA SPAGNOLI, , ,;Masuria 226;Черный;M;;5;0;5;%
+;;;Платье LUISA SPAGNOLI, , ,;Masuria 226;Черный;S;;5;1;4;20%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;18;9;9;50%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Зеленый;L;;3;2;1;67%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Зеленый;M;;3;2;1;67%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Зеленый;S;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Зеленый;XL;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Фиолетовый;L;;2;0;2;%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Фиолетовый;M;;3;2;1;67%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Фиолетовый;S;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Mirziana 226;Фиолетовый;XL;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;;;;1;45;16;30;33%
+;;;Платье LUISA SPAGNOLI, , ,;Madelin 226;Светло-серый;L;;7;2;5;29%
+;;;Платье LUISA SPAGNOLI, , ,;Madelin 226;Светло-серый;M;;8;3;5;38%
+;;;Платье LUISA SPAGNOLI, , ,;Madelin 226;Светло-серый;S;;6;1;5;17%
+;;;Платье LUISA SPAGNOLI, , ,;Madelin 226;Черный;L;;9;3;6;33%
+;;;Платье LUISA SPAGNOLI, , ,;Madelin 226;Черный;M;;9;4;5;44%
+;;;Платье LUISA SPAGNOLI, , ,;Madelin 226;Черный;S;1;6;3;4;33%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;7;3;4;43%
+;;;Платье LUISA SPAGNOLI, , ,;Mancante 226;Коричневый;L;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Mancante 226;Коричневый;M;;3;1;2;33%
+;;;Платье LUISA SPAGNOLI, , ,;Mancante 226;Коричневый;S;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;8;4;4;50%
+;;;Платье LUISA SPAGNOLI, , ,;Met 226;Коричневый;L;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;Met 226;Коричневый;M;;2;2;;100%
+;;;Платье LUISA SPAGNOLI, , ,;Met 226;Коричневый;S;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;Met 226;Черный;L;;1;1;;100%
+;;;Платье LUISA SPAGNOLI, , ,;Met 226;Черный;M;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Met 226;Черный;S;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;11;1;10;9%
+;;;Платье LUISA SPAGNOLI, , ,;Munia 226;Коричневый;L;;2;0;2;%
+;;;Платье LUISA SPAGNOLI, , ,;Munia 226;Коричневый;M;;2;0;2;%
+;;;Платье LUISA SPAGNOLI, , ,;Munia 226;Коричневый;S;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;Munia 226;Черный;L;;2;0;2;%
+;;;Платье LUISA SPAGNOLI, , ,;Munia 226;Черный;M;;3;0;3;%
+;;;Платье LUISA SPAGNOLI, , ,;Munia 226;Черный;S;;1;1;;100%
+;;;08. ФУТБОЛКИ ТРИКОТАЖНЫЕ, , ,;;;;1;60;20;41;32%
+;;;ФУТБОЛКИ ROUND NECK ТРИКОТАЖНЫЕ, , ,;;;;1;60;20;41;32%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;1;16;10;7;56%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Коричневый;L;;2;2;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Коричневый;M;1;2;1;2;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Коричневый;S;;1;1;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Коричневый;XL;;1;1;;100%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Серый;L;;3;1;2;33%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Серый;M;;3;2;1;67%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Серый;S;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;Casilda 226;Серый;XL;;2;1;1;50%
+;;;Джемпер LUISA SPAGNOLI, , ,;;;;;14;1;13;7%
+;;;Джемпер LUISA SPAGNOLI, , ,;Costanzo 226;Бежевый;L;;5;0;5;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Costanzo 226;Бежевый;M;;5;1;4;20%
+;;;Джемпер LUISA SPAGNOLI, , ,;Costanzo 226;Бежевый;S;;2;0;2;%
+;;;Джемпер LUISA SPAGNOLI, , ,;Costanzo 226;Бежевый;XL;;2;0;2;%
+;;;Футболка LUISA SPAGNOLI, , ,;;;;;30;9;21;30%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Бордовый;L;;4;1;3;25%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Бордовый;M;;5;2;3;40%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Бордовый;S;;3;2;1;67%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Бордовый;XL;;3;2;1;67%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Серый;L;;4;0;4;%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Серый;M;;5;1;4;20%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Серый;S;;3;1;2;33%
+;;;Футболка LUISA SPAGNOLI, , ,;Manattan 226;Серый;XL;;3;0;3;%
+;;;10. ТОПЫ ТРИКОТАЖНЫЕ, , ,;;;;1;40;18;23;43%
+;;;ТОПЫ БЕЗ РУКАВА ТРИКОТАЖНЫЕ, , ,;;;;1;40;18;23;43%
+;;;Топ LUISA SPAGNOLI, , ,;;;;1;15;14;2;87%
+;;;Топ LUISA SPAGNOLI, , ,;Menelao 226;Розовый;M;;3;3;;100%
+;;;Топ LUISA SPAGNOLI, , ,;Menelao 226;Розовый;S;;3;2;1;67%
+;;;Топ LUISA SPAGNOLI, , ,;Menelao 226;Черный;L;;3;2;1;67%
+;;;Топ LUISA SPAGNOLI, , ,;Menelao 226;Черный;M;1;3;4;;100%
+;;;Топ LUISA SPAGNOLI, , ,;Menelao 226;Черный;S;;3;3;;100%
+;;;Топ LUISA SPAGNOLI, , ,;;;;;21;4;17;19%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Бордовый;L;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Бордовый;M;;3;0;3;%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Бордовый;S;;2;1;1;50%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Коричневый;L;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Коричневый;M;;3;2;1;67%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Коричневый;S;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Черный;L;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Черный;M;;3;0;3;%
+;;;Топ LUISA SPAGNOLI, , ,;Malu 226;Черный;S;;2;1;1;50%
+;;;Топ LUISA SPAGNOLI, , ,;;;;;4;0;4;%
+;;;Топ LUISA SPAGNOLI, , ,;Camelia 226;Серый;L;;1;0;1;%
+;;;Топ LUISA SPAGNOLI, , ,;Camelia 226;Серый;M;;3;0;3;%
+;;;12. ЖАКЕТЫ ТРИКОТАЖНЫЕ, , ,;;;;;22;7;15;32%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;22;7;15;32%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Бежевый;L;;5;1;4;20%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Бежевый;M;;6;1;5;17%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Бежевый;S;;3;2;1;67%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Бежевый;XL;;4;1;3;25%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Серый;L;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Серый;M;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Серый;S;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Micologia 226;Серый;XL;;1;0;1;%
+;;;15. КОСТЮМ ТРИКОТАЖНЫЙ, , ,;;;;;38;13;25;34%
+;;;2 ЖАКЕТ ОТ КОСТЮМА ТРИКОТАЖНЫЙ, , ,;;;;;30;8;22;27%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;6;0;6;%
+;;;Жакет LUISA SPAGNOLI, , ,;Meissa 226;Бордовый;L;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Meissa 226;Бордовый;M;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Meissa 226;Бордовый;S;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Meissa 226;Бордовый;XL;;1;0;1;%
+;;;Кардигагн LUISA SPAGNOLI, , ,;;;;;3;0;3;%
+;;;Кардигагн LUISA SPAGNOLI, , ,;Menola 226;Коричневый;L;;2;0;2;%
+;;;Кардигагн LUISA SPAGNOLI, , ,;Menola 226;Коричневый;XL;;1;0;1;%
+;;;Кардиган LUISA SPAGNOLI, , ,;;;;;21;8;13;38%
+;;;Кардиган LUISA SPAGNOLI, , ,;Meltina 226;Бордовый;L;;3;1;2;33%
+;;;Кардиган LUISA SPAGNOLI, , ,;Meltina 226;Бордовый;M;;4;2;2;50%
+;;;Кардиган LUISA SPAGNOLI, , ,;Meltina 226;Бордовый;S;;3;0;3;%
+;;;Кардиган LUISA SPAGNOLI, , ,;Meltina 226;Черный;L;;3;2;1;67%
+;;;Кардиган LUISA SPAGNOLI, , ,;Meltina 226;Черный;M;;5;2;3;40%
+;;;Кардиган LUISA SPAGNOLI, , ,;Meltina 226;Черный;S;;3;1;2;33%
+;;;6 БРЮКИ ОТ КОСТЮМА ТРИКОТАЖНЫЕ, , ,;;;;;8;5;3;63%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;8;5;3;63%
+;;;Брюки LUISA SPAGNOLI, , ,;MinuccioA 226;Серый;42;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;MinuccioA 226;Серый;44;;2;2;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;MinuccioA 226;Серый;46;;2;2;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;MinuccioA 226;Серый;48;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;MinuccioA 226;Серый;50;;1;0;1;%
+;;;06. ДЖЕРСИ, , ,;;;;;48;12;36;25%
+;;;01. ФУТБОЛКИ ДЖЕРСИ, , ,;;;;;16;5;11;31%
+;;;ФУТБОЛКИ ROUND NECK, , ,;;;;;16;5;11;31%
+;;;Футболка LUISA SPAGNOLI, , ,;;;;;10;5;5;50%
+;;;Футболка LUISA SPAGNOLI, , ,;Laconico 226;Темно-коричневый;L;;3;2;1;67%
+;;;Футболка LUISA SPAGNOLI, , ,;Laconico 226;Темно-коричневый;M;;3;2;1;67%
+;;;Футболка LUISA SPAGNOLI, , ,;Laconico 226;Темно-коричневый;S;;2;0;2;%
+;;;Футболка LUISA SPAGNOLI, , ,;Laconico 226;Темно-коричневый;XL;;2;1;1;50%
+;;;Футболка LUISA SPAGNOLI, , ,;;;;;6;0;6;%
+;;;Футболка LUISA SPAGNOLI, , ,;Lanificio 226;Черный;L;;2;0;2;%
+;;;Футболка LUISA SPAGNOLI, , ,;Lanificio 226;Черный;M;;2;0;2;%
+;;;Футболка LUISA SPAGNOLI, , ,;Lanificio 226;Черный;S;;1;0;1;%
+;;;Футболка LUISA SPAGNOLI, , ,;Lanificio 226;Черный;XL;;1;0;1;%
+;;;08. КОСТЮМ ДЖЕРСИ, , ,;;;;;32;7;25;22%
+;;;4 ТОЛСТОВКА ОТ КОСТЮМА ДЖЕРСИ, , ,;;;;;16;3;13;19%
+;;;Олимпийка LUISA SPAGNOLI, , ,;;;;;10;3;7;30%
+;;;Олимпийка LUISA SPAGNOLI, , ,;Lanterne 226;Темно-коричневый;L;;3;1;2;33%
+;;;Олимпийка LUISA SPAGNOLI, , ,;Lanterne 226;Темно-коричневый;M;;3;2;1;67%
+;;;Олимпийка LUISA SPAGNOLI, , ,;Lanterne 226;Темно-коричневый;S;;2;0;2;%
+;;;Олимпийка LUISA SPAGNOLI, , ,;Lanterne 226;Темно-коричневый;XL;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;;;;;6;0;6;%
+;;;Свитер LUISA SPAGNOLI, , ,;Linearita 226;Черный;L;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;Linearita 226;Черный;M;;2;0;2;%
+;;;Свитер LUISA SPAGNOLI, , ,;Linearita 226;Черный;S;;1;0;1;%
+;;;Свитер LUISA SPAGNOLI, , ,;Linearita 226;Черный;XL;;1;0;1;%
+;;;6 БРЮКИ ОТ КОСТЮМА ДЖЕРСИ, , ,;;;;;16;4;12;25%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;10;4;6;40%
+;;;Брюки LUISA SPAGNOLI, , ,;Oriola 226;Темно-коричневый;L;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Oriola 226;Темно-коричневый;M;;3;2;1;67%
+;;;Брюки LUISA SPAGNOLI, , ,;Oriola 226;Темно-коричневый;S;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Oriola 226;Темно-коричневый;XL;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;6;0;6;%
+;;;Брюки LUISA SPAGNOLI, , ,;Orilia 226;Черный;L;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Orilia 226;Черный;M;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Orilia 226;Черный;S;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Orilia 226;Черный;XL;;1;0;1;%
+;;;07. ДЕНИМ, , ,;;;;1;75;30;46;38%
+;;;01. ДЖИНСЫ, , ,;;;;1;59;25;35;40%
+;;;Джинсы  LUISA SPAGNOLI, , ,;;;;1;19;18;2;89%
+;;;Джинсы  LUISA SPAGNOLI, , ,;Opaglio 226;Коричневый;40;;3;3;;100%
+;;;Джинсы  LUISA SPAGNOLI, , ,;Opaglio 226;Коричневый;42;;5;4;1;80%
+;;;Джинсы  LUISA SPAGNOLI, , ,;Opaglio 226;Коричневый;44;;5;5;;100%
+;;;Джинсы  LUISA SPAGNOLI, , ,;Opaglio 226;Коричневый;46;1;4;5;;100%
+;;;Джинсы  LUISA SPAGNOLI, , ,;Opaglio 226;Коричневый;48;;2;1;1;50%
+;;;ПРЯМЫЕ И РАСКЛЕШЕННЫЕ, , ,;;;;;40;7;33;18%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;25;5;20;20%
+;;;Брюки LUISA SPAGNOLI, , ,;Olivetano 226;Коричневый;40;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Olivetano 226;Коричневый;42;;7;1;6;14%
+;;;Брюки LUISA SPAGNOLI, , ,;Olivetano 226;Коричневый;44;;8;2;6;25%
+;;;Брюки LUISA SPAGNOLI, , ,;Olivetano 226;Коричневый;46;;7;1;6;14%
+;;;Джинсы LUISA SPAGNOLI, , ,;;;;;15;2;13;13%
+;;;Джинсы LUISA SPAGNOLI, , ,;Onega 226;Синий;40;;3;1;2;33%
+;;;Джинсы LUISA SPAGNOLI, , ,;Onega 226;Синий;42;;5;1;4;20%
+;;;Джинсы LUISA SPAGNOLI, , ,;Onega 226;Синий;44;;4;0;4;%
+;;;Джинсы LUISA SPAGNOLI, , ,;Onega 226;Синий;46;;3;0;3;%
+;;;03. КУРТКИ ДЖИНСОВЫЕ, , ,;;;;;16;5;11;31%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;6;1;5;17%
+;;;Куртка LUISA SPAGNOLI, , ,;Silicone 226;Синий;L;;2;0;2;%
+;;;Куртка LUISA SPAGNOLI, , ,;Silicone 226;Синий;M;;2;1;1;50%
+;;;Куртка LUISA SPAGNOLI, , ,;Silicone 226;Синий;S;;1;0;1;%
+;;;Куртка LUISA SPAGNOLI, , ,;Silicone 226;Синий;XL;;1;0;1;%
+;;;Куртка LUISA SPAGNOLI, , ,;;;;;10;4;6;40%
+;;;Куртка LUISA SPAGNOLI, , ,;Squadratura 226;Черный;L;;3;1;2;33%
+;;;Куртка LUISA SPAGNOLI, , ,;Squadratura 226;Черный;M;;4;1;3;25%
+;;;Куртка LUISA SPAGNOLI, , ,;Squadratura 226;Черный;S;;3;2;1;67%
+;;;08. БРЮКИ, ШОРТЫ, , ,;;;;1;171;52;120;30%
+;;;01. БРЮКИ, , ,;;;;1;171;52;120;30%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;20;6;14;30%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Светло-коричневый;40;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Светло-коричневый;42;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Светло-коричневый;44;;3;2;1;67%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Светло-коричневый;46;;3;0;3;%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Светло-коричневый;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Черный;40;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Черный;42;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Черный;44;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Черный;46;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;OsteA 226;Черный;48;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;23;10;13;43%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Коричневый;40;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Коричневый;42;;4;3;1;75%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Коричневый;44;;4;1;3;25%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Коричневый;46;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Коричневый;48;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Черный;40;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Черный;42;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Черный;44;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Черный;46;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;OccultoC 226;Черный;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;1;81;18;64;21%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Бежевый;40;;3;0;3;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Бежевый;42;;5;1;4;20%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Бежевый;44;1;4;1;4;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Бежевый;46;;3;2;1;67%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Коричневый;40;;3;2;1;67%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Коричневый;42;;7;3;4;43%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Коричневый;44;;8;1;7;13%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Коричневый;46;;8;0;8;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Коричневый;48;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Молочный;40;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Молочный;42;;6;3;3;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Молочный;44;;7;0;7;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Молочный;46;;6;0;6;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Молочный;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Серый;40;;4;0;4;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Серый;42;;5;0;5;%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Серый;44;;4;3;1;75%
+;;;Брюки LUISA SPAGNOLI, , ,;Olap 226;Серый;46;;3;0;3;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;7;5;2;71%
+;;;Брюки LUISA SPAGNOLI, , ,;OrlatoA 226;Коричневый;40;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;OrlatoA 226;Коричневый;42;;2;2;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;OrlatoA 226;Коричневый;44;;2;2;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;OrlatoA 226;Коричневый;46;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;17;9;8;53%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Темно-коричневый;40;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Темно-коричневый;42;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Темно-коричневый;44;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Темно-коричневый;46;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Темно-коричневый;48;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Черный;40;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Черный;42;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Черный;44;;3;3;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Черный;46;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Octavia 226;Черный;48;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;14;3;11;21%
+;;;Брюки LUISA SPAGNOLI, , ,;Osiglia 226;Серый;40;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Osiglia 226;Серый;42;;4;0;4;%
+;;;Брюки LUISA SPAGNOLI, , ,;Osiglia 226;Серый;44;;4;1;3;25%
+;;;Брюки LUISA SPAGNOLI, , ,;Osiglia 226;Серый;46;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Osiglia 226;Серый;48;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;5;1;4;20%
+;;;Брюки LUISA SPAGNOLI, , ,;Overt 226;Темно-коричневый;42;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Overt 226;Темно-коричневый;44;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Overt 226;Темно-коричневый;46;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;4;0;4;%
+;;;Брюки LUISA SPAGNOLI, , ,;Orpelli 226;Серый;M;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Orpelli 226;Серый;S;;2;0;2;%
+;;;09. ЮБКИ, , ,;;;;;64;21;43;33%
+;;;01. МИНИ, , ,;;;;;20;9;11;45%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;9;4;5;44%
+;;;Юбка LUISA SPAGNOLI, , ,;FatturaB 226;Серый;40;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;FatturaB 226;Серый;42;;4;0;4;%
+;;;Юбка LUISA SPAGNOLI, , ,;FatturaB 226;Серый;44;;4;3;1;75%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;11;5;6;45%
+;;;Юбка LUISA SPAGNOLI, , ,;Franchezza 226;Серый;40;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Franchezza 226;Серый;42;;3;1;2;33%
+;;;Юбка LUISA SPAGNOLI, , ,;Franchezza 226;Серый;44;;4;2;2;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Franchezza 226;Серый;46;;3;1;2;33%
+;;;02. МИДИ, , ,;;;;;44;12;32;27%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;11;1;10;9%
+;;;Юбка LUISA SPAGNOLI, , ,;Florina 226;Черный;40;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Florina 226;Черный;42;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;Florina 226;Черный;44;;3;1;2;33%
+;;;Юбка LUISA SPAGNOLI, , ,;Florina 226;Черный;46;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;7;5;2;71%
+;;;Юбка LUISA SPAGNOLI, , ,;Francobollo 226;Коричневый;L;;2;2;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Francobollo 226;Коричневый;M;;2;2;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Francobollo 226;Коричневый;S;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Francobollo 226;Коричневый;XL;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;14;2;12;14%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Синий;40;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Синий;42;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Синий;44;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Синий;46;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Синий;48;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Черный;40;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Черный;42;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Черный;44;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Frascati 226;Черный;46;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;6;3;3;50%
+;;;Юбка LUISA SPAGNOLI, , ,;FIORINI 226;Разноцветный;42;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;FIORINI 226;Разноцветный;44;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;FIORINI 226;Разноцветный;46;;2;2;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;FIORINI 226;Разноцветный;48;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;6;1;5;17%
+;;;Юбка LUISA SPAGNOLI, , ,;Facoltoso 226;Серый;40;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Facoltoso 226;Серый;42;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Facoltoso 226;Серый;44;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Facoltoso 226;Серый;46;;1;0;1;%
+;;;11. БЛУЗЫ, РУБАШКИ, ТОПЫ, , ,;;;;1;183;72;112;39%
+;;;01. БЛУЗЫ, , ,;;;;1;121;48;74;39%
+;;;БЛУЗЫ ДЛИННЫЙ РУКАВ, , ,;;;;1;121;48;74;39%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;1;43;14;30;30%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Белый;L;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Белый;M;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Белый;S;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Белый;XL;;3;0;3;%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Бордовый;L;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Бордовый;M;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Бордовый;S;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Бордовый;XL;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Серый;L;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Серый;M;1;2;3;;100%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Серый;S;;1;0;1;%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Серый;XL;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Темно-коричневый;L;;4;2;2;50%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Темно-коричневый;M;;5;0;5;%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Темно-коричневый;S;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;LatteriaA 226;Темно-коричневый;XL;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;;14;5;9;36%
+;;;Блуза LUISA SPAGNOLI, , ,;Linosa 226;Коричневый;L;;5;0;5;%
+;;;Блуза LUISA SPAGNOLI, , ,;Linosa 226;Коричневый;M;;6;2;4;33%
+;;;Блуза LUISA SPAGNOLI, , ,;Linosa 226;Коричневый;S;;3;3;;100%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;;8;2;6;25%
+;;;Блуза LUISA SPAGNOLI, , ,;Localita 226;Белый;40;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;Localita 226;Белый;42;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;Localita 226;Белый;44;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;Localita 226;Белый;46;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;;7;6;1;86%
+;;;Блуза LUISA SPAGNOLI, , ,;Loggiate 226;Разноцветный;L;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;Loggiate 226;Разноцветный;M;;3;3;;100%
+;;;Блуза LUISA SPAGNOLI, , ,;Loggiate 226;Разноцветный;S;;2;2;;100%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;;12;9;3;75%
+;;;Блуза LUISA SPAGNOLI, , ,;Luminaria 226;Молочный;L;;3;3;;100%
+;;;Блуза LUISA SPAGNOLI, , ,;Luminaria 226;Молочный;M;;4;2;2;50%
+;;;Блуза LUISA SPAGNOLI, , ,;Luminaria 226;Молочный;S;;2;2;;100%
+;;;Блуза LUISA SPAGNOLI, , ,;Luminaria 226;Молочный;XL;;3;2;1;67%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;;18;2;16;11%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Белый;40;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Белый;42;;3;0;3;%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Белый;44;;3;1;2;33%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Белый;46;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Синий;40;;1;0;1;%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Синий;42;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Синий;44;;2;0;2;%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Синий;46;;2;1;1;50%
+;;;Блуза LUISA SPAGNOLI, , ,;Statuaria 226;Синий;48;;1;0;1;%
+;;;Блуза LUISA SPAGNOLI, , ,;;;;;18;10;8;56%
+;;;Блуза LUISA SPAGNOLI, , ,;Liquorosa 226;Черный;L;;7;2;5;29%
+;;;Блуза LUISA SPAGNOLI, , ,;Liquorosa 226;Черный;M;;7;6;1;86%
+;;;Блуза LUISA SPAGNOLI, , ,;Liquorosa 226;Черный;S;;4;2;2;50%
+;;;Блуза LUISA SPAGNOLI, , ,;Legenda1 226;Белый;L;;1;0;1;%
+;;;02. РУБАШКИ, , ,;;;;;24;5;19;21%
+;;;Рубашка LUISA SPAGNOLI, , ,;;;;;13;3;10;23%
+;;;Рубашка LUISA SPAGNOLI, , ,;Liceali 226;Серый;L;;4;2;2;50%
+;;;Рубашка LUISA SPAGNOLI, , ,;Liceali 226;Серый;M;;5;0;5;%
+;;;Рубашка LUISA SPAGNOLI, , ,;Liceali 226;Серый;S;;4;1;3;25%
+;;;Рубашка LUISA SPAGNOLI, , ,;;;;;4;0;4;%
+;;;Рубашка LUISA SPAGNOLI, , ,;Ladulas 226;Серый;M;;2;0;2;%
+;;;Рубашка LUISA SPAGNOLI, , ,;Ladulas 226;Серый;S;;2;0;2;%
+;;;Рубашка LUISA SPAGNOLI, , ,;;;;;7;2;5;29%
+;;;Рубашка LUISA SPAGNOLI, , ,;Lucinda 226;Белый;L;;2;2;;100%
+;;;Рубашка LUISA SPAGNOLI, , ,;Lucinda 226;Белый;M;;3;0;3;%
+;;;Рубашка LUISA SPAGNOLI, , ,;Lucinda 226;Белый;S;;2;0;2;%
+;;;03. ТОПЫ, , ,;;;;;38;19;19;50%
+;;;Топ LUISA SPAGNOLI, , ,;;;;;14;7;7;50%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Белый;L;;2;1;1;50%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Белый;M;;2;1;1;50%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Белый;S;;1;1;;100%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Белый;XL;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Розовый;L;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Розовый;M;;2;2;;100%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Розовый;S;;1;0;1;%
+;;;Топ LUISA SPAGNOLI, , ,;LegaleB 226;Розовый;XL;;2;2;;100%
+;;;Топ LUISA SPAGNOLI, , ,;;;;;7;4;3;57%
+;;;Топ LUISA SPAGNOLI, , ,;Lezioni 226;Коричневый;L;;3;1;2;33%
+;;;Топ LUISA SPAGNOLI, , ,;Lezioni 226;Коричневый;M;;2;2;;100%
+;;;Топ LUISA SPAGNOLI, , ,;Lezioni 226;Коричневый;S;;2;1;1;50%
+;;;Топ LUISA SPAGNOLI, , ,;;;;;17;8;9;47%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Бежевый;L;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Бежевый;M;;2;0;2;%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Бежевый;S;;1;0;1;%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Темно-синий;L;;4;2;2;50%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Темно-синий;M;;4;3;1;75%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Темно-синий;S;;2;2;;100%
+;;;Топ LUISA SPAGNOLI, , ,;LoggeB 226;Темно-синий;XL;;2;1;1;50%
+;;;12. КОСТЮМЫ, , ,;;;;2;383;145;240;37%
+;;;04. ЖАКЕТ ОТ КОСТЮМА, , ,;;;;1;191;80;112;41%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;16;10;6;63%
+;;;Жакет LUISA SPAGNOLI, , ,;Sagari 226;Коричневый;40;;3;3;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Sagari 226;Коричневый;42;;5;3;2;60%
+;;;Жакет LUISA SPAGNOLI, , ,;Sagari 226;Коричневый;44;;5;3;2;60%
+;;;Жакет LUISA SPAGNOLI, , ,;Sagari 226;Коричневый;46;;3;1;2;33%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;8;3;5;38%
+;;;Жакет LUISA SPAGNOLI, , ,;SalveA 226;Розовый;42;;2;2;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;SalveA 226;Розовый;44;;3;0;3;%
+;;;Жакет LUISA SPAGNOLI, , ,;SalveA 226;Розовый;46;;3;1;2;33%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;13;10;3;77%
+;;;Жакет LUISA SPAGNOLI, , ,;Sognatrice 226;Серый;42;;3;2;1;67%
+;;;Жакет LUISA SPAGNOLI, , ,;Sognatrice 226;Серый;44;;4;4;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Sognatrice 226;Серый;46;;4;4;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Sognatrice 226;Серый;48;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;8;2;6;25%
+;;;Жакет LUISA SPAGNOLI, , ,;Spazzola 226;Бежевый;40;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spazzola 226;Бежевый;42;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spazzola 226;Бежевый;44;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Spazzola 226;Черный;42;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spazzola 226;Черный;44;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spazzola 226;Черный;46;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;14;1;13;7%
+;;;Жакет LUISA SPAGNOLI, , ,;Stafilo 226;Черный;40;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Stafilo 226;Черный;42;;4;0;4;%
+;;;Жакет LUISA SPAGNOLI, , ,;Stafilo 226;Черный;44;;4;0;4;%
+;;;Жакет LUISA SPAGNOLI, , ,;Stafilo 226;Черный;46;;3;0;3;%
+;;;Жакет LUISA SPAGNOLI, , ,;Stafilo 226;Черный;48;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;24;15;9;63%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Белый;L;;3;3;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Белый;M;;5;1;4;20%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Белый;S;;4;4;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Белый;XS;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Фиолетовый;L;;3;3;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Фиолетовый;M;;3;3;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Фиолетовый;S;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Moles 226;Фиолетовый;XL;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;11;4;7;36%
+;;;Жакет LUISA SPAGNOLI, , ,;Seduta 226;Бордовый;42;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Seduta 226;Бордовый;44;;5;2;3;40%
+;;;Жакет LUISA SPAGNOLI, , ,;Seduta 226;Бордовый;46;;3;0;3;%
+;;;Жакет LUISA SPAGNOLI, , ,;Seduta 226;Бордовый;48;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;15;0;15;%
+;;;Жакет LUISA SPAGNOLI, , ,;Serieta 226;Светло-коричневый;40;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Serieta 226;Светло-коричневый;42;;3;0;3;%
+;;;Жакет LUISA SPAGNOLI, , ,;Serieta 226;Светло-коричневый;44;;5;0;5;%
+;;;Жакет LUISA SPAGNOLI, , ,;Serieta 226;Светло-коричневый;46;;5;0;5;%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;6;2;4;33%
+;;;Жакет LUISA SPAGNOLI, , ,;Soana 226;Черный;42;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Soana 226;Черный;44;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Soana 226;Черный;46;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Soana 226;Черный;48;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;1;12;6;7;42%
+;;;Жакет LUISA SPAGNOLI, , ,;Solvente 226;Темно-синий;42;1;2;2;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Solvente 226;Темно-синий;44;;4;1;3;25%
+;;;Жакет LUISA SPAGNOLI, , ,;Solvente 226;Темно-синий;46;;4;2;2;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Solvente 226;Темно-синий;48;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;21;1;20;5%
+;;;Жакет LUISA SPAGNOLI, , ,;Spettatore 226;Серый;40;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spettatore 226;Серый;42;;4;0;4;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spettatore 226;Серый;44;;6;1;5;17%
+;;;Жакет LUISA SPAGNOLI, , ,;Spettatore 226;Серый;46;;6;0;6;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spettatore 226;Серый;48;;3;0;3;%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;6;2;4;33%
+;;;Жакет LUISA SPAGNOLI, , ,;Spidy 226;Черный;42;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spidy 226;Черный;44;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Spidy 226;Черный;46;;2;0;2;%
+;;;Жакет LUISA SPAGNOLI, , ,;Spidy 226;Черный;48;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;31;19;12;61%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Коричневый;40;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Коричневый;42;;3;1;2;33%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Коричневый;44;;5;5;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Коричневый;46;;4;4;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Коричневый;48;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Серый;40;;1;1;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Серый;42;;4;2;2;50%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Серый;44;;5;2;3;40%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Серый;46;;4;1;3;25%
+;;;Жакет LUISA SPAGNOLI, , ,;Svolta 226;Серый;48;;2;1;1;50%
+;;;Жакет LUISA SPAGNOLI, , ,;;;;;6;5;1;83%
+;;;Жакет LUISA SPAGNOLI, , ,;Sciantal 226;Серый;42;;1;0;1;%
+;;;Жакет LUISA SPAGNOLI, , ,;Sciantal 226;Серый;44;;2;2;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Sciantal 226;Серый;46;;2;2;;100%
+;;;Жакет LUISA SPAGNOLI, , ,;Sciantal 226;Серый;48;;1;1;;100%
+;;;07. ЮБКА ОТ КОСТЮМА, , ,;;;;;99;35;64;35%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;16;6;10;38%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Бордовый;L;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Бордовый;M;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Бордовый;S;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Бордовый;XL;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Фиолетовый;L;;3;1;2;33%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Фиолетовый;M;;3;2;1;67%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Фиолетовый;S;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Morolo 226;Фиолетовый;XL;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;16;7;9;44%
+;;;Юбка LUISA SPAGNOLI, , ,;Fanny 226;Коричневый;L;;5;3;2;60%
+;;;Юбка LUISA SPAGNOLI, , ,;Fanny 226;Коричневый;M;;6;4;2;67%
+;;;Юбка LUISA SPAGNOLI, , ,;Fanny 226;Коричневый;S;;5;0;5;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;21;3;18;14%
+;;;Юбка LUISA SPAGNOLI, , ,;Faggi 226;Серый;40;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Faggi 226;Серый;42;;4;0;4;%
+;;;Юбка LUISA SPAGNOLI, , ,;Faggi 226;Серый;44;;6;1;5;17%
+;;;Юбка LUISA SPAGNOLI, , ,;Faggi 226;Серый;46;;6;1;5;17%
+;;;Юбка LUISA SPAGNOLI, , ,;Faggi 226;Серый;48;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;5;5;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Faustin 226;Черный;42;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Faustin 226;Черный;44;;2;2;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Faustin 226;Черный;46;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;Faustin 226;Черный;48;;1;1;;100%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;6;0;6;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fioraliso 226;Черный;42;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fioraliso 226;Черный;44;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fioraliso 226;Черный;46;;2;0;2;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fioraliso 226;Черный;48;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;3;0;3;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fragolino 226;Светло-коричневый;42;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fragolino 226;Светло-коричневый;44;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;Fragolino 226;Светло-коричневый;46;;1;0;1;%
+;;;Юбка LUISA SPAGNOLI, , ,;;;;;32;14;18;44%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Коричневый;L;;5;4;1;80%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Коричневый;M;;5;3;2;60%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Коричневый;S;;4;1;3;25%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Коричневый;XL;;2;1;1;50%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Серый;L;;4;1;3;25%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Серый;M;;5;1;4;20%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Серый;S;;5;2;3;40%
+;;;Юбка LUISA SPAGNOLI, , ,;Frazione 226;Серый;XL;;2;1;1;50%
+;;;08. БРЮКИ ОТ КОСТЮМА, , ,;;;;1;93;30;64;31%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;8;2;6;25%
+;;;Брюки LUISA SPAGNOLI, , ,;Odini 226;Розовый;42;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Odini 226;Розовый;44;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Odini 226;Розовый;46;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;14;2;12;14%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortiga 226;Черный;40;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortiga 226;Черный;42;;4;1;3;25%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortiga 226;Черный;44;;4;0;4;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortiga 226;Черный;46;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortiga 226;Черный;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;8;3;5;38%
+;;;Брюки LUISA SPAGNOLI, , ,;Ory 226;Бежевый;42;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ory 226;Бежевый;44;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Ory 226;Бежевый;46;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Ory 226;Черный;42;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ory 226;Черный;44;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ory 226;Черный;46;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;13;8;5;62%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottile 226;Серый;40;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottile 226;Серый;42;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottile 226;Серый;44;;4;3;1;75%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottile 226;Серый;46;;4;4;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottile 226;Серый;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;15;2;13;13%
+;;;Брюки LUISA SPAGNOLI, , ,;Odrisi 226;Светло-коричневый;40;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Odrisi 226;Светло-коричневый;42;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Odrisi 226;Светло-коричневый;44;;5;1;4;20%
+;;;Брюки LUISA SPAGNOLI, , ,;Odrisi 226;Светло-коричневый;46;;5;0;5;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;1;12;4;9;25%
+;;;Брюки LUISA SPAGNOLI, , ,;Offida 226;Темно-синий;L;;4;0;4;%
+;;;Брюки LUISA SPAGNOLI, , ,;Offida 226;Темно-синий;M;;4;1;3;25%
+;;;Брюки LUISA SPAGNOLI, , ,;Offida 226;Темно-синий;S;1;2;2;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Offida 226;Темно-синий;XL;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;6;1;5;17%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortesi 226;Черный;42;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortesi 226;Черный;44;;2;1;1;50%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortesi 226;Черный;46;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ortesi 226;Черный;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;11;3;8;27%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottana 226;Бордовый;42;;2;0;2;%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottana 226;Бордовый;44;;5;2;3;40%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottana 226;Бордовый;46;;3;1;2;33%
+;;;Брюки LUISA SPAGNOLI, , ,;Ottana 226;Бордовый;48;;1;0;1;%
+;;;Брюки LUISA SPAGNOLI, , ,;;;;;6;5;1;83%
+;;;Брюки LUISA SPAGNOLI, , ,;Olinda 226;Коричневый;42;;1;1;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;Olinda 226;Коричневый;44;;2;2;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;Olinda 226;Коричневый;46;;2;2;;100%
+;;;Брюки LUISA SPAGNOLI, , ,;Olinda 226;Коричневый;48;;1;0;1;%
+;;;13. ПЛАТЬЯ, , ,;;;;;56;12;44;21%
+;;;01. ВЕЧЕР/КОКТЕЙЛЬ, , ,;;;;;25;6;19;24%
+;;;МАКСИ, , ,;;;;;25;6;19;24%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;3;0;3;%
+;;;Платье LUISA SPAGNOLI, , ,;Generosita 226;Разноцветный;40;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;Generosita 226;Разноцветный;42;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;Generosita 226;Разноцветный;44;;1;0;1;%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;22;6;16;27%
+;;;Платье LUISA SPAGNOLI, , ,;Gessica 226;Бордовый;L;;4;1;3;25%
+;;;Платье LUISA SPAGNOLI, , ,;Gessica 226;Бордовый;M;;4;1;3;25%
+;;;Платье LUISA SPAGNOLI, , ,;Gessica 226;Бордовый;S;;3;0;3;%
+;;;Платье LUISA SPAGNOLI, , ,;Gessica 226;Зеленый;L;;4;1;3;25%
+;;;Платье LUISA SPAGNOLI, , ,;Gessica 226;Зеленый;M;;4;0;4;%
+;;;Платье LUISA SPAGNOLI, , ,;Gessica 226;Зеленый;S;;3;3;;100%
+;;;02. ПЛАТЬЯ, , ,;;;;;31;6;25;19%
+;;;ПЛАТЬЯ МИДИ, , ,;;;;;31;6;25;19%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;11;3;8;27%
+;;;Платье LUISA SPAGNOLI, , ,;Genialita 226;Коричневый;L;;3;2;1;67%
+;;;Платье LUISA SPAGNOLI, , ,;Genialita 226;Коричневый;M;;5;1;4;20%
+;;;Платье LUISA SPAGNOLI, , ,;Genialita 226;Коричневый;S;;3;0;3;%
+;;;Платье LUISA SPAGNOLI, , ,;;;;;20;3;17;15%
+;;;Платье LUISA SPAGNOLI, , ,;Gotica 226;Серый;40;;2;1;1;50%
+;;;Платье LUISA SPAGNOLI, , ,;Gotica 226;Серый;42;;5;0;5;%
+;;;Платье LUISA SPAGNOLI, , ,;Gotica 226;Серый;44;;6;0;6;%
+;;;Платье LUISA SPAGNOLI, , ,;Gotica 226;Серый;46;;5;1;4;20%
+;;;Платье LUISA SPAGNOLI, , ,;Gotica 226;Серый;48;;2;1;1;50%
+;;;02. ОБУВЬ, , ,;;;;;41;13;28;32%
+;;;04. САПОГИ, , ,;;;;;25;9;16;36%
+;;;01. САПОГИ, ПОЛУСАПОГИ, , ,;;;;;25;9;16;36%
+;;;Ботильоны LUISA SPAGNOLI, , ,;;;;;7;3;4;43%
+;;;Ботильоны LUISA SPAGNOLI, , ,;Urbana 226;Черный;37;;2;1;1;50%
+;;;Ботильоны LUISA SPAGNOLI, , ,;Urbana 226;Черный;38;;2;0;2;%
+;;;Ботильоны LUISA SPAGNOLI, , ,;Urbana 226;Черный;39;;2;1;1;50%
+;;;Ботильоны LUISA SPAGNOLI, , ,;Urbana 226;Черный;40;;1;1;;100%
+;;;САПОГИ БЕЗ КАБЛУКА, , ,;;;;;8;2;6;25%
+;;;Сапоги LUISA SPAGNOLI, , ,;;;;;8;2;6;25%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Коричневый;37;;1;1;;100%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Коричневый;38;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Коричневый;39;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Коричневый;40;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Черный;37;;1;1;;100%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Черный;38;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Черный;39;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;Ulisside 226;Черный;40;;1;0;1;%
+;;;САПОГИ НА КАБЛУКЕ, , ,;;;;;10;4;6;40%
+;;;Сапоги LUISA SPAGNOLI, , ,;;;;;10;4;6;40%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Коричневый;37;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Коричневый;38;;1;1;;100%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Коричневый;39;;2;1;1;50%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Коричневый;40;;1;1;;100%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Черный;37;;1;0;1;%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Черный;38;;1;1;;100%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Черный;39;;2;0;2;%
+;;;Сапоги LUISA SPAGNOLI, , ,;UraganoA 226;Черный;40;;1;0;1;%
+;;;06. ТУФЛИ НА КАБЛУКЕ, , ,;;;;;6;1;5;17%
+;;;Туфли LUISA SPAGNOLI, , ,;;;;;6;1;5;17%
+;;;Туфли LUISA SPAGNOLI, , ,;UnicaA 226;Золотой;37;;1;1;;100%
+;;;Туфли LUISA SPAGNOLI, , ,;UnicaA 226;Золотой;38;;2;0;2;%
+;;;Туфли LUISA SPAGNOLI, , ,;UnicaA 226;Золотой;39;;2;0;2;%
+;;;Туфли LUISA SPAGNOLI, , ,;UnicaA 226;Золотой;40;;1;0;1;%
+;;;07. ТУФЛИ БЕЗ КАБЛУКА, , ,;;;;;10;3;7;30%
+;;;01. ЛОФЕРЫ, , ,;;;;;10;3;7;30%
+;;;Лоферы LUISA SPAGNOLI, , ,;;;;;10;3;7;30%
+;;;Лоферы LUISA SPAGNOLI, , ,;Uramaky 226;Темно-коричневый;37;;3;2;1;67%
+;;;Лоферы LUISA SPAGNOLI, , ,;Uramaky 226;Темно-коричневый;38;;3;0;3;%
+;;;Лоферы LUISA SPAGNOLI, , ,;Uramaky 226;Темно-коричневый;39;;2;1;1;50%
+;;;Лоферы LUISA SPAGNOLI, , ,;Uramaky 226;Темно-коричневый;40;;2;0;2;%
+;;;03. СУМКИ, , ,;;;;;9;7;2;78%
+;;;01. СУМКИ, , ,;;;;;9;7;2;78%
+;;;01. СУМКИ МАЛЕНЬКИЕ, , ,;;;;;5;4;1;80%
+;;;Сумка LUISA SPAGNOLI, , ,;;;;;5;4;1;80%
+;;;Сумка LUISA SPAGNOLI, , ,;Iago 226;Коричневый;;;2;2;;100%
+;;;Сумка LUISA SPAGNOLI, , ,;Iago 226;Черный;;;3;2;1;67%
+;;;03. СУМКИ БОЛЬШИЕ, , ,;;;;;4;3;1;75%
+;;;Сумка LUISA SPAGNOLI, , ,;;;;;4;3;1;75%
+;;;Сумка LUISA SPAGNOLI, , ,;Istorie 226;Коричневый;;;2;2;;100%
+;;;Сумка LUISA SPAGNOLI, , ,;Istorie 226;Светло-коричневый;;;2;1;1;50%
+;;;04. АКСЕССУАРЫ, , ,;;;;;27;4;23;15%
+;;;01. ГОЛОВНЫЕ УБОРЫ, , ,;;;;;6;2;4;33%
+;;;02. БЕЙСБОЛКИ, , ,;;;;;6;2;4;33%
+;;;Бейсболка LUISA SPAGNOLI, , ,;RAFFAEL 226;Бежевый;;;6;2;4;33%
+;;;04. ПЛАТКИ, , ,;;;;;12;2;10;17%
+;;;Платок LUISA SPAGNOLI, , ,;;;;;12;2;10;17%
+;;;Платок LUISA SPAGNOLI, , ,;Remige 226;Розовый;;;6;1;5;17%
+;;;Платок LUISA SPAGNOLI, , ,;Remige 226;Синий;;;6;1;5;17%
+;;;05. ПЕРЧАТКИ, , ,;;;;;9;0;9;%
+;;;01. ПЕРЧАТКИ ВЯЗАНЫЕ, , ,;;;;;6;0;6;%
+;;;Перчатки LUISA SPAGNOLI, , ,;;;;;6;0;6;%
+;;;Перчатки LUISA SPAGNOLI, , ,;CRUIS 226;Бежевый;;;3;0;3;%
+;;;Перчатки LUISA SPAGNOLI, , ,;CRUIS 226;Серый;;;3;0;3;%
+;;;02. ПЕРЧАТКИ ТЕКСТИЛЬНЫЕ, , ,;;;;;3;0;3;%
+;;;Перчатки LUISA SPAGNOLI, , ,;Marcatore 226;Коричневый;;;3;0;3;%
+;;;05. АКСЕССУАРЫ ИЗ КОЖИ, , ,;;;;;56;31;25;55%
+;;;02. РЕМНИ, , ,;;;;;56;31;25;55%
+;;;Ремень LUISA SPAGNOLI, , ,;Dedizione 226;Золотой;;;5;5;;100%
+;;;Ремень LUISA SPAGNOLI, , ,;DogaleA 226;Коричневый;;;5;5;;100%
+;;;Ремень LUISA SPAGNOLI, , ,;;;;;16;11;5;69%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiera 226;Коричневый;M;;5;5;;100%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiera 226;Коричневый;S;;3;2;1;67%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiera 226;Черный;M;;5;3;2;60%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiera 226;Черный;S;;3;1;2;33%
+;;;Ремень LUISA SPAGNOLI, , ,;DanvilleA 226;Черный;;;10;3;7;30%
+;;;Ремень LUISA SPAGNOLI, , ,;;;;;12;4;8;33%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiana 226;Коричневый;M;;3;1;2;33%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiana 226;Коричневый;S;;3;0;3;%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiana 226;Черный;M;;3;2;1;67%
+;;;Ремень LUISA SPAGNOLI, , ,;Damiana 226;Черный;S;;3;1;2;33%
+;;;Ремень LUISA SPAGNOLI, , ,;Discordia 226;Голубой;S;;3;0;3;%
+;;;Ремень LUISA SPAGNOLI, , ,;DOMINANZA 226;Коричневый;;;3;2;1;67%
+;;;Ремень LUISA SPAGNOLI, , ,;Donori 226;Коричневый;;;2;1;1;50%
+;;;06. УКРАШЕНИЯ, , ,;;;;3;96;73;26;73%
+;;;01. ПОДВЕСКИ, ОЖЕРЕЛЬЯ, БУСЫ, , ,;;;;;7;7;;100%
+;;;Ожерелье LUISA SPAGNOLI, , ,;Nantilde 226;Золотой;;;7;7;;100%
+;;;02. СЕРЬГИ, , ,;;;;1;21;12;10;52%
+;;;Серьги LUISA SPAGNOLI, , ,;Nasso 226;Золотой;;1;7;7;1;86%
+;;;Серьги LUISA SPAGNOLI, , ,;Neanide 226;Золотой;;;7;3;4;43%
+;;;Серьги LUISA SPAGNOLI, , ,;Notazione 226;Серебристый;;;4;2;2;50%
+;;;Серьги LUISA SPAGNOLI, , ,;Narcao 226;Желтый;;;3;0;3;%
+;;;04. БРАСЛЕТЫ, , ,;;;;;13;11;2;85%
+;;;Браслет LUISA SPAGNOLI, , ,;Navigero 226;Золотой;;;7;6;1;86%
+;;;Браслет LUISA SPAGNOLI, , ,;;;;;6;5;1;83%
+;;;Браслет LUISA SPAGNOLI, , ,;Niassesi 226;Бордовый;;;3;3;;100%
+;;;Браслет LUISA SPAGNOLI, , ,;Niassesi 226;Зеленый;;;3;2;1;67%
+;;;05. БРОШИ, , ,;;;;2;55;43;14;75%
+;;;Брошь LUISA SPAGNOLI, , ,;Nannacara 226;Золотой;;;11;5;6;45%
+;;;Брошь LUISA SPAGNOLI, , ,;Nanterre 226;Золотой;;1;11;11;1;91%
+;;;Брошь LUISA SPAGNOLI, , ,;NeritaC 226;Золотой;;1;11;5;7;36%
+;;;Брошь LUISA SPAGNOLI, , ,;;;;;18;18;;100%
+;;;Брошь LUISA SPAGNOLI, , ,;Nipplo 226;Коричневый;;;6;6;;100%
+;;;Брошь LUISA SPAGNOLI, , ,;Nipplo 226;Красный;;;6;6;;100%
+;;;Брошь LUISA SPAGNOLI, , ,;Nipplo 226;Черный;;;6;6;;100%
+;;;Брошь LUISA SPAGNOLI, , ,;NolaniteA 226;Золотой;;;4;4;;100%
+Итого;;;;;;;18;2.190;818;1.390;36%
