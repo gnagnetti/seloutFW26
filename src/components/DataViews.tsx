@@ -7,13 +7,13 @@ import type {
   StoreRecord,
 } from '../types/retail';
 import {
-  SIZE_ORDER,
   formatEur,
   getOrdered,
   getSellOutPct,
   getSold,
 } from '../utils/analytics';
 import { t } from '../utils/i18n';
+import { SizeCurveOptimizer } from './SizeCurveOptimizer';
 
 interface TableViewProps {
   items: (ProductItem | AggregatedProductItem)[];
@@ -191,35 +191,34 @@ export function CategoryBreakdownView({
   );
 }
 
-export function SizeCurveView({ items, lang }: { items: ProductItem[]; lang: Lang }) {
-  const dict = t(lang);
-  const map = new Map<string, { ordered: number; sold: number }>();
-  for (const item of items) {
-    for (const [sz, [ord, sld]] of Object.entries(item.sizes)) {
-      const key = sz.toUpperCase();
-      const cur = map.get(key) ?? { ordered: 0, sold: 0 };
-      cur.ordered += ord;
-      cur.sold += sld;
-      map.set(key, cur);
-    }
-  }
-  const rows: BreakdownRow[] = Array.from(map.entries())
-    .sort(([a], [b]) => {
-      const ia = SIZE_ORDER.indexOf(a);
-      const ib = SIZE_ORDER.indexOf(b);
-      if (ia !== -1 && ib !== -1) return ia - ib;
-      if (ia !== -1) return -1;
-      if (ib !== -1) return 1;
-      return a.localeCompare(b);
-    })
-    .map(([key, v]) => ({
-      key,
-      ordered: v.ordered,
-      sold: v.sold,
-      revenue: 0,
-    }));
-
-  return <HorizontalBarList rows={rows} label={dict.breakdown.size} lang={lang} />;
+export function SizeCurveView({
+  items,
+  allItems,
+  stores,
+  selectedStoreIds,
+  scopeName,
+  scopeCode,
+  lang,
+}: {
+  items: ProductItem[];
+  allItems: ProductItem[];
+  stores: StoreRecord[];
+  selectedStoreIds: string[];
+  scopeName: string;
+  scopeCode: string;
+  lang: Lang;
+}) {
+  return (
+    <SizeCurveOptimizer
+      items={items}
+      allItems={allItems}
+      stores={stores}
+      selectedStoreIds={selectedStoreIds}
+      scopeName={scopeName}
+      scopeCode={scopeCode}
+      lang={lang}
+    />
+  );
 }
 
 export function StoresAndGroupsView({
@@ -260,7 +259,7 @@ export function StoresAndGroupsView({
       ? 0
       : gStores.reduce((sum, st) => sum + st.unmatched, 0);
     const totalSold = matchedSold + unmatched;
-    const pct = getSellOutPct(matchedSold, ordered);
+    const pct = getSellOutPct(totalSold, ordered);
     return {
       group,
       storeCount: gStores.length,
@@ -291,10 +290,8 @@ export function StoresAndGroupsView({
     }
     const totalSold = isLineFiltered
       ? matchedSold
-      : store.soldTotal > matchedSold
-        ? store.soldTotal
-        : matchedSold;
-    const pct = getSellOutPct(matchedSold, ordered);
+      : matchedSold + store.unmatched;
+    const pct = getSellOutPct(totalSold, ordered);
     return {
       store,
       skuCount: sItems.length,

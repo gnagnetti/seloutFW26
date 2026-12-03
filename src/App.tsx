@@ -50,8 +50,8 @@ import { t } from './utils/i18n';
 import { exportCatalogPdf } from './utils/pdfExport';
 
 const CUSTOM_GROUPS_KEY = 'ls-fw26-custom-store-groups-v1';
-const OVERRIDES_KEY = 'ls-fw26-store-overrides-v3';
-const STALE_OVERRIDE_KEYS = ['ls-fw26-store-overrides-v2', 'ls-fw26-sellout-overrides-v1'];
+const OVERRIDES_KEY = 'ls-fw26-store-overrides-v5';
+const STALE_OVERRIDE_KEYS = ['ls-fw26-store-overrides-v4', 'ls-fw26-store-overrides-v3', 'ls-fw26-store-overrides-v2', 'ls-fw26-sellout-overrides-v1'];
 
 interface StoreOverridesV2 {
   ordersByStore?: Record<string, ParsedJoorOrderRow[]>;
@@ -858,7 +858,23 @@ export default function App() {
         )}
 
         {viewMode === 'sizes' && (
-          <SizeCurveView items={scopedItems} lang={lang} />
+          <SizeCurveView
+            items={scopedItems}
+            allItems={lineFilteredItems}
+            stores={db.stores}
+            selectedStoreIds={selectedStoreIds}
+            scopeName={activeScopeSummary}
+            scopeCode={
+              selectedStoreIds.length === 1
+                ? storesById.get(selectedStoreIds[0])?.code || selectedStoreIds[0]
+                : selectedStoreIds.length === db.stores.length
+                  ? 'TUTTI_NEGOZI'
+                  : activeGroupTab !== 'all'
+                    ? activeGroupTab.toUpperCase()
+                    : `SELEZIONE_${selectedStoreIds.length}`
+            }
+            lang={lang}
+          />
         )}
 
         {viewMode === 'stores' && (

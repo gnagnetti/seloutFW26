@@ -303,17 +303,22 @@ export function StoreNavigator({
       {/* Store Cards Grid */}
       <div
         className={`mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 ${
-          visibleStores.length > 15
-            ? 'lg:grid-cols-4'
-            : visibleStores.length > 7
-              ? 'lg:grid-cols-5'
-              : 'lg:grid-cols-7'
+          visibleStores.length >= 17
+            ? 'lg:grid-cols-6'
+            : visibleStores.length > 15
+              ? 'lg:grid-cols-4'
+              : visibleStores.length > 7
+                ? 'lg:grid-cols-5'
+                : 'lg:grid-cols-7'
         }`}
       >
         {visibleStores.map((store, idx) => {
           const stats = storeStats.get(store.id) ?? { ordered: 0, matchedSold: 0 };
           const isSelected = selectedSet.has(store.id);
-          const pct = stats.ordered > 0 ? getSellOutPct(stats.matchedSold, stats.ordered) : 0;
+          const displaySold = isLineFiltered
+            ? stats.matchedSold
+            : stats.matchedSold + store.unmatched;
+          const pct = stats.ordered > 0 ? getSellOutPct(displaySold, stats.ordered) : 0;
 
           return (
             <button
@@ -358,7 +363,7 @@ export function StoreNavigator({
                     In <b className="text-foreground">{stats.ordered}</b>
                   </div>
                   <div className="text-success font-medium">
-                    Out {stats.matchedSold}
+                    Out {displaySold}
                   </div>
                 </div>
                 <RadialGauge value={pct} size={38} />

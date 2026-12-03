@@ -49,7 +49,8 @@ export function KpiStrip({ items, unmatchedSold, activeStoreCount, lang }: KpiSt
     }
   }
 
-  const pct = getSellOutPct(totalMatchedSold, totalOrdered);
+  const totalSold = totalMatchedSold + unmatchedSold;
+  const pct = getSellOutPct(totalSold, totalOrdered);
   const markup = wholesaleValue > 0 ? (potentialRevenue / wholesaleValue).toFixed(1) : '0.0';
   const remaining = Math.max(totalOrdered - totalMatchedSold, 0);
 
@@ -69,11 +70,13 @@ export function KpiStrip({ items, unmatchedSold, activeStoreCount, lang }: KpiSt
       <div className="rounded-xl border border-border bg-card p-4">
         <div className="text-xs text-muted-foreground">{dict.kpi.soldOrdered}</div>
         <div className="mt-2 font-mono text-2xl font-semibold tracking-tight tabular-nums">
-          {totalMatchedSold.toLocaleString('it-IT')} / {totalOrdered.toLocaleString('it-IT')}
+          {totalSold.toLocaleString('it-IT')} / {totalOrdered.toLocaleString('it-IT')}
         </div>
         <div className="mt-2 text-xs text-muted-foreground tabular-nums">
           {dict.kpi.remaining}: {remaining.toLocaleString('it-IT')} {dict.card.pcs}
-          {unmatchedSold > 0 ? ` (+${unmatchedSold} extra)` : ''}
+          {unmatchedSold > 0
+            ? ` (${totalMatchedSold.toLocaleString('it-IT')} + ${unmatchedSold} extra)`
+            : ''}
         </div>
       </div>
 
