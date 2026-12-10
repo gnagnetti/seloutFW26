@@ -27,6 +27,77 @@ interface StoreNavigatorProps {
   lang: Lang;
 }
 
+interface StoreSectionConfig {
+  id: string;
+  titleIt: string;
+  titleRu: string;
+  storeIds: string[];
+  gridClass: string;
+}
+
+const STORE_SECTIONS: StoreSectionConfig[] = [
+  {
+    id: 'macro-bosco',
+    titleIt: 'Gruppo Bosco',
+    titleRu: 'Группа Bosco',
+    storeIds: [
+      'bosco-ms-gm-ls',
+      'bosco-ms-me-ls',
+      'bosco-ms-av-ls',
+      'bosco-ms-mt-ls',
+      'bosco-crocus',
+      'bosco-ms-vs-ls',
+      'bosco-ms-ib-be',
+    ],
+    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7',
+  },
+  {
+    id: 'macro-kanatova',
+    titleIt: 'Gruppo Kanatova',
+    titleRu: 'Группа Kanatova',
+    storeIds: [
+      'irina-boutique-spb-nevskiy',
+      'irina-boutique-spb-bolshoy',
+      'irina-boutique-nizhniy-novgorod',
+      'irina-boutique-samara',
+      'irina-boutique-perm',
+      'irina-boutique-ufa',
+    ],
+    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6',
+  },
+  {
+    id: 'macro-russia',
+    titleIt: 'Russia',
+    titleRu: 'Россия',
+    storeIds: [
+      'smykov-rostov',
+      'pioneer-boutique',
+      'orenburg-boutique',
+      'krasnoyarsk-boutique',
+      'novosibirsk-boutique',
+    ],
+    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5',
+  },
+  {
+    id: 'macro-csi',
+    titleIt: 'CSI',
+    titleRu: 'СНГ',
+    storeIds: [
+      'astana-boutique',
+      'almaty-boutique',
+      'kiev-boutique',
+      'tashkent-boutique',
+      'tbilisi-boutique',
+    ],
+    gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-5',
+  },
+];
+
+const CANONICAL_STORE_ORDER = STORE_SECTIONS.flatMap((s) => s.storeIds);
+const CANONICAL_RANK_MAP = new Map<string, number>(
+  CANONICAL_STORE_ORDER.map((id, idx) => [id, idx + 1])
+);
+
 export function StoreNavigator({
   groups,
   stores,
@@ -59,7 +130,7 @@ export function StoreNavigator({
     }
   }
 
-  const visibleStores =
+  const rawVisibleStores =
     activeGroupTab === 'all'
       ? stores
       : groups.some((g) => g.id === activeGroupTab)
@@ -68,6 +139,37 @@ export function StoreNavigator({
             const cg = customGroups.find((c) => c.id === activeGroupTab);
             return cg ? stores.filter((s) => cg.storeIds.includes(s.id)) : stores;
           })();
+
+  // Sort visible stores by canonical #1-#20 linear order for Prev/Next cycling
+  const visibleStores = [...rawVisibleStores].sort((a, b) => {
+    const ra = CANONICAL_RANK_MAP.get(a.id) ?? 999;
+    const rb = CANONICAL_RANK_MAP.get(b.id) ?? 999;
+    return ra - rb;
+  });
+
+  const visibleStoreById = new Map(visibleStores.map((s) => [s.id, s]));
+  const assignedIds = new Set(CANONICAL_STORE_ORDER);
+  const extraVisibleStores = visibleStores.filter((s) => !assignedIds.has(s.id));
+
+  const renderedSections = STORE_SECTIONS.map((sec) => ({
+    ...sec,
+    title: lang === 'ru' ? sec.titleRu : sec.titleIt,
+    stores: sec.storeIds
+      .map((id) => visibleStoreById.get(id))
+      .filter((s): s is StoreRecord => Boolean(s)),
+  })).filter((sec) => sec.stores.length > 0);
+
+  if (extraVisibleStores.length > 0) {
+    renderedSections.push({
+      id: 'macro-other',
+      titleIt: 'Altri negozi',
+      titleRu: 'Другие бутики',
+      title: lang === 'ru' ? 'Другие бутики' : 'Altri negozi',
+      storeIds: extraVisibleStores.map((s) => s.id),
+      gridClass: 'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5',
+      stores: extraVisibleStores,
+    });
+  }
 
   const totalAllSellIn = stores.reduce(
     (sum, s) => sum + (storeStats.get(s.id)?.ordered ?? 0),
@@ -89,6 +191,11 @@ export function StoreNavigator({
         stores.filter((s) => s.groupId === groupId).map((s) => s.id)
       );
     }
+  };
+
+  const handleSelectSection = (sectionStoreIds: string[]) => {
+    onChangeGroupTab('all');
+    onChangeSelectedStoreIds(sectionStoreIds);
   };
 
   const handleSelectCustomGroup = (cg: CustomStoreGroup) => {
@@ -300,75 +407,105 @@ export function StoreNavigator({
         )}
       </div>
 
-      {/* Store Cards Grid */}
-      <div
-        className={`mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 ${
-          visibleStores.length >= 17
-            ? 'lg:grid-cols-6'
-            : visibleStores.length > 15
-              ? 'lg:grid-cols-4'
-              : visibleStores.length > 7
-                ? 'lg:grid-cols-5'
-                : 'lg:grid-cols-7'
-        }`}
-      >
-        {visibleStores.map((store, idx) => {
-          const stats = storeStats.get(store.id) ?? { ordered: 0, matchedSold: 0 };
-          const isSelected = selectedSet.has(store.id);
-          const displaySold = isLineFiltered
-            ? stats.matchedSold
-            : stats.matchedSold + store.unmatched;
-          const pct = stats.ordered > 0 ? getSellOutPct(displaySold, stats.ordered) : 0;
+      {/* 4 Macro-Sections (Riquadri) */}
+      <div className="mt-4 space-y-4">
+        {renderedSections.map((section) => {
+          const secStoreIds = section.stores.map((s) => s.id);
+          const isSectionSelected =
+            secStoreIds.length > 0 &&
+            secStoreIds.every((id) => selectedSet.has(id)) &&
+            selectedStoreIds.length === secStoreIds.length;
 
           return (
-            <button
-              key={store.id}
-              type="button"
-              onClick={() => handleStoreClick(store.id)}
-              className={`group relative rounded-lg border p-3 text-left transition-colors cursor-pointer ${
-                isSelected
-                  ? 'border-accent bg-accent/10 ring-1 ring-accent'
-                  : 'border-border bg-card hover:border-accent/60'
-              }`}
+            <div
+              key={section.id}
+              className="rounded-xl border border-border bg-muted/20 p-4"
             >
-              <div className="flex items-center justify-between gap-1 text-[10px] text-muted-foreground">
-                <span className="font-mono tabular-nums truncate">
-                  #{idx + 1} · {store.groupName}
-                </span>
-                {multiSelectMode && (
-                  <span
-                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
-                      isSelected
-                        ? 'border-primary bg-primary text-primary-foreground'
-                        : 'border-border bg-background'
-                    }`}
-                  >
-                    {isSelected && <Check className="h-2.5 w-2.5" />}
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
+                <div className="flex items-baseline gap-2.5">
+                  <h3 className="font-serif text-base font-semibold tracking-tight text-foreground">
+                    {section.title}
+                  </h3>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {section.stores.length} {dict.card.storesCount}
                   </span>
-                )}
-              </div>
-
-              <div className="mt-1.5 line-clamp-2 min-h-9 text-sm font-semibold leading-tight text-foreground">
-                {store.shortName}
-              </div>
-
-              <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground truncate">
-                <MapPin className="h-3 w-3 shrink-0" />
-                <span className="truncate">{store.code}</span>
-              </div>
-
-              <div className="mt-3 flex items-end justify-between gap-1">
-                <div className="font-mono text-[11px] leading-5 tabular-nums">
-                  <div className="text-muted-foreground">
-                    In <b className="text-foreground">{stats.ordered}</b>
-                  </div>
-                  <div className="text-success font-medium">
-                    Out {displaySold}
-                  </div>
                 </div>
-                <RadialGauge value={pct} size={38} />
+                <button
+                  type="button"
+                  onClick={() => handleSelectSection(secStoreIds)}
+                  className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                    isSectionSelected
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:text-foreground hover:border-foreground/30'
+                  }`}
+                >
+                  {section.title} ({section.stores.length})
+                </button>
               </div>
-            </button>
+
+              <div className={`grid gap-3 ${section.gridClass}`}>
+                {section.stores.map((store) => {
+                  const stats = storeStats.get(store.id) ?? { ordered: 0, matchedSold: 0 };
+                  const isSelected = selectedSet.has(store.id);
+                  const displaySold = isLineFiltered
+                    ? stats.matchedSold
+                    : stats.matchedSold + store.unmatched;
+                  const pct = stats.ordered > 0 ? getSellOutPct(displaySold, stats.ordered) : 0;
+                  const rankNum = CANONICAL_RANK_MAP.get(store.id) ?? 0;
+
+                  return (
+                    <button
+                      key={store.id}
+                      type="button"
+                      onClick={() => handleStoreClick(store.id)}
+                      className={`group relative rounded-lg border p-3 text-left transition-colors cursor-pointer ${
+                        isSelected
+                          ? 'border-accent bg-accent/10 ring-1 ring-accent'
+                          : 'border-border bg-card hover:border-accent/60'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-1 text-[10px] text-muted-foreground">
+                        <span className="font-mono tabular-nums truncate">
+                          #{rankNum} · {store.groupName}
+                        </span>
+                        {multiSelectMode && (
+                          <span
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
+                              isSelected
+                                ? 'border-primary bg-primary text-primary-foreground'
+                                : 'border-border bg-background'
+                            }`}
+                          >
+                            {isSelected && <Check className="h-2.5 w-2.5" />}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="mt-1.5 line-clamp-2 min-h-9 text-sm font-semibold leading-tight text-foreground">
+                        {store.shortName}
+                      </div>
+
+                      <div className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground truncate">
+                        <MapPin className="h-3 w-3 shrink-0" />
+                        <span className="truncate">{store.code}</span>
+                      </div>
+
+                      <div className="mt-3 flex items-end justify-between gap-1">
+                        <div className="font-mono text-[11px] leading-5 tabular-nums">
+                          <div className="text-muted-foreground">
+                            In <b className="text-foreground">{stats.ordered}</b>
+                          </div>
+                          <div className="text-success font-medium">
+                            Out {displaySold}
+                          </div>
+                        </div>
+                        <RadialGauge value={pct} size={38} />
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           );
         })}
       </div>

@@ -259,11 +259,42 @@ export function SizeCurveOptimizer({
     return stores.filter((s) => set.has(s.id));
   }, [stores, selectedStoreIds]);
 
+  const retailerFileLabel = useMemo(() => {
+    if (selectedStoresList.length === 1) {
+      const st = selectedStoresList[0];
+      const fullStore = st.name.toLowerCase().includes(st.groupName.toLowerCase())
+        ? st.name
+        : `${st.groupName}_${st.name}`;
+      return st.code ? `${fullStore}_${st.code}` : fullStore;
+    }
+    if (stores.length > 0 && selectedStoresList.length === stores.length) {
+      return lang === 'ru' ? `Все_бутики_${stores.length}` : `Tutti_i_Retailer_${stores.length}_Negozi`;
+    }
+    const distinctRetailers = Array.from(
+      new Set(selectedStoresList.map((s) => s.groupName).filter(Boolean))
+    );
+    if (distinctRetailers.length === 1) {
+      return distinctRetailers[0];
+    }
+    if (distinctRetailers.length > 1 && distinctRetailers.length <= 3) {
+      return distinctRetailers.join('_');
+    }
+    if (distinctRetailers.length > 3) {
+      return `${distinctRetailers.slice(0, 3).join('_')}_e_altri_${distinctRetailers.length - 3}`;
+    }
+    return scopeName || scopeCode;
+  }, [selectedStoresList, stores.length, lang, scopeName, scopeCode]);
+
   const handleExportScopeCsv = () => {
     exportSizeCurveCsv({
       groups: visibleGroups,
+      items,
+      simulatedBudget,
+      macroFilter,
+      scaleFilter,
       scopeName,
       scopeCode,
+      fileLabel: retailerFileLabel,
       lang,
       cutOffDate: '2026-12-01',
     });
@@ -274,6 +305,7 @@ export function SizeCurveOptimizer({
       groups: visibleGroups,
       scopeName,
       scopeCode: `${scopeCode}_DETTAGLIO_NEGOZI`,
+      fileLabel: `${retailerFileLabel}_Dettaglio_Negozi`,
       lang,
       cutOffDate: '2026-12-01',
       multiStoreTargets: {
