@@ -196,6 +196,7 @@ export function SizeCurveView({
   allItems,
   stores,
   selectedStoreIds,
+  isLineFiltered = false,
   scopeName,
   scopeCode,
   lang,
@@ -204,6 +205,7 @@ export function SizeCurveView({
   allItems: ProductItem[];
   stores: StoreRecord[];
   selectedStoreIds: string[];
+  isLineFiltered?: boolean;
   scopeName: string;
   scopeCode: string;
   lang: Lang;
@@ -214,6 +216,7 @@ export function SizeCurveView({
       allItems={allItems}
       stores={stores}
       selectedStoreIds={selectedStoreIds}
+      isLineFiltered={isLineFiltered}
       scopeName={scopeName}
       scopeCode={scopeCode}
       lang={lang}

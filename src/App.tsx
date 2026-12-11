@@ -863,6 +863,7 @@ export default function App() {
             allItems={lineFilteredItems}
             stores={db.stores}
             selectedStoreIds={selectedStoreIds}
+            isLineFiltered={filters.line !== 'all'}
             scopeName={activeScopeSummary}
             scopeCode={
               selectedStoreIds.length === 1

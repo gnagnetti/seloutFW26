@@ -237,6 +237,7 @@ export interface SizeCurveGroup {
   excessUnits: number;
   avgSellOutPct: number;
   skuCount: number;
+  estimatedFromUUnits: number;
   rows: SizeCurveRow[];
 }
 
@@ -251,28 +252,159 @@ export interface SizeCurveAnalysis {
 
 export function computeSizeCurveAnalysis(
   items: ProductItem[],
-  simulatedBudget = 500
+  simulatedBudget = 500,
+  networkItems?: ProductItem[]
 ): SizeCurveAnalysis {
+  type SizeAcc = {
+    sellIn: number;
+    sold: number;
+    excessUnits: number;
+    hasDiscrepancy: boolean;
+  };
+
   type Bucket = {
     macroCategory: MacroCategory;
     scale: SizeScaleId;
     skuKeys: Set<string>;
-    sizes: Map<
-      string,
-      {
-        sellIn: number;
-        sold: number;
-        excessUnits: number;
-        hasDiscrepancy: boolean;
-      }
-    >;
+    estimatedFromUUnits: number;
+    sizes: Map<string, SizeAcc>;
   };
 
+  const refItems = networkItems && networkItems.length > 0 ? networkItems : items;
+
+  // Detect stores where 1C exported only sold sizes and pooled unsold stock in 'U'
+  const storeStats = new Map<
+    string,
+    { sizedIn: number; sizedOut: number; uUnsold: number }
+  >();
+  for (const it of refItems) {
+    const macro = mapCategoryToMacro(it.cat);
+    const st = storeStats.get(it.storeId) ?? { sizedIn: 0, sizedOut: 0, uUnsold: 0 };
+    for (const [rawSz, [rawOrd, rawSld]] of Object.entries(it.sizes)) {
+      const ord = Number(rawOrd || 0);
+      const sld = Number(rawSld || 0);
+      const sz = rawSz.trim().toUpperCase() || 'U';
+      if (sz === 'U') {
+        if (macro !== 'Accessori/Taglia Unica' && ord > sld) {
+          st.uUnsold += ord - sld;
+        }
+      } else {
+        st.sizedIn += ord;
+        st.sizedOut += sld;
+      }
+    }
+    storeStats.set(it.storeId, st);
+  }
+
+  const partialStoreIds = new Set<string>();
+  for (const [sid, st] of storeStats.entries()) {
+    if (st.sizedIn > 0 && st.sizedIn === st.sizedOut && st.uUnsold > 0) {
+      partialStoreIds.add(sid);
+    }
+  }
+
+  // Build network size curve weights and model->scale lookup from full-size stores
+  const modelScaleVotes = new Map<string, Map<SizeScaleId, number>>();
+  const networkBucketWeights = new Map<string, Map<string, number>>();
+  if (partialStoreIds.size > 0) {
+    for (const it of refItems) {
+      if (partialStoreIds.has(it.storeId)) continue;
+      const macro = mapCategoryToMacro(it.cat);
+      const modelKey = (it.name || '').trim().toUpperCase();
+      for (const [rawSz, [rawOrd]] of Object.entries(it.sizes)) {
+        const ord = Number(rawOrd || 0);
+        if (ord <= 0) continue;
+        const sz = rawSz.trim().toUpperCase() || 'U';
+        const scale = detectSizeScale(sz, macro);
+        if (scale === 'one_size') continue;
+
+        if (modelKey) {
+          const mv = modelScaleVotes.get(modelKey) ?? new Map<SizeScaleId, number>();
+          mv.set(scale, (mv.get(scale) ?? 0) + ord);
+          modelScaleVotes.set(modelKey, mv);
+        }
+
+        const bk = `${macro}__${scale}`;
+        const bw = networkBucketWeights.get(bk) ?? new Map<string, number>();
+        bw.set(sz, (bw.get(sz) ?? 0) + ord);
+        networkBucketWeights.set(bk, bw);
+      }
+    }
+  }
+
   const buckets = new Map<string, Bucket>();
+  const ensureBucket = (macroCategory: MacroCategory, scale: SizeScaleId) => {
+    const bucketKey = `${macroCategory}__${scale}`;
+    let bucket = buckets.get(bucketKey);
+    if (!bucket) {
+      bucket = {
+        macroCategory,
+        scale,
+        skuKeys: new Set<string>(),
+        estimatedFromUUnits: 0,
+        sizes: new Map(),
+      };
+      buckets.set(bucketKey, bucket);
+    }
+    return bucket;
+  };
+
+  const addSizeMetric = (
+    bucket: Bucket,
+    size: string,
+    ord: number,
+    sld: number
+  ) => {
+    const cur = bucket.sizes.get(size) ?? {
+      sellIn: 0,
+      sold: 0,
+      excessUnits: 0,
+      hasDiscrepancy: false,
+    };
+    cur.sellIn += ord;
+    cur.sold += sld;
+    if (sld > ord) {
+      cur.excessUnits += sld - ord;
+      cur.hasDiscrepancy = true;
+    }
+    bucket.sizes.set(size, cur);
+  };
+
+  // Track pending 'U' units per (storeId, macroCategory, targetScale) for partial stores
+  const pendingUByStoreBucket = new Map<
+    string,
+    { macroCategory: MacroCategory; scale: SizeScaleId; ord: number; sld: number }
+  >();
+  const knownStoreBucketSizes = new Map<string, Set<string>>();
 
   for (const item of items) {
     const macroCategory = mapCategoryToMacro(item.cat);
     const skuKey = `${item.storeId}|${item.name}|${item.cc}`;
+    const isPartialStore =
+      partialStoreIds.has(item.storeId) && macroCategory !== 'Accessori/Taglia Unica';
+
+    let itemTargetScale: SizeScaleId | null = null;
+    if (isPartialStore) {
+      for (const rawSz of Object.keys(item.sizes)) {
+        const sz = rawSz.trim().toUpperCase() || 'U';
+        if (sz !== 'U') {
+          itemTargetScale = detectSizeScale(sz, macroCategory);
+          break;
+        }
+      }
+      if (!itemTargetScale) {
+        const mv = modelScaleVotes.get((item.name || '').trim().toUpperCase());
+        if (mv && mv.size > 0) {
+          itemTargetScale = Array.from(mv.entries()).sort((a, b) => b[1] - a[1])[0][0];
+        } else if (macroCategory === 'Calzature') {
+          itemTargetScale = 'shoes';
+        } else if (macroCategory === 'Pantaloni/Gonne') {
+          itemTargetScale = 'numeric';
+        } else {
+          itemTargetScale = 'alpha';
+        }
+      }
+    }
 
     for (const [rawSize, [rawOrd, rawSld]] of Object.entries(item.sizes)) {
       const ord = Number(rawOrd || 0);
@@ -280,34 +412,83 @@ export function computeSizeCurveAnalysis(
       if (ord <= 0 && sld <= 0) continue;
 
       const size = rawSize.trim().toUpperCase() || 'U';
-      const scale = detectSizeScale(size, macroCategory);
-      const bucketKey = `${macroCategory}__${scale}`;
+      if (isPartialStore && size === 'U' && itemTargetScale) {
+        const bucket = ensureBucket(macroCategory, itemTargetScale);
+        bucket.skuKeys.add(skuKey);
+        bucket.estimatedFromUUnits += ord;
 
-      let bucket = buckets.get(bucketKey);
-      if (!bucket) {
-        bucket = {
+        const key = `${item.storeId}__${macroCategory}__${itemTargetScale}`;
+        const cur = pendingUByStoreBucket.get(key) ?? {
           macroCategory,
-          scale,
-          skuKeys: new Set<string>(),
-          sizes: new Map(),
+          scale: itemTargetScale,
+          ord: 0,
+          sld: 0,
         };
-        buckets.set(bucketKey, bucket);
+        cur.ord += ord;
+        cur.sld += sld;
+        pendingUByStoreBucket.set(key, cur);
+        continue;
       }
-      bucket.skuKeys.add(skuKey);
 
-      const cur = bucket.sizes.get(size) ?? {
-        sellIn: 0,
-        sold: 0,
-        excessUnits: 0,
-        hasDiscrepancy: false,
-      };
-      cur.sellIn += ord;
-      cur.sold += sld;
-      if (sld > ord) {
-        cur.excessUnits += sld - ord;
-        cur.hasDiscrepancy = true;
+      const scale = detectSizeScale(size, macroCategory);
+      const bucket = ensureBucket(macroCategory, scale);
+      bucket.skuKeys.add(skuKey);
+      addSizeMetric(bucket, size, ord, sld);
+
+      if (isPartialStore) {
+        const sbKey = `${item.storeId}__${macroCategory}__${scale}`;
+        const set = knownStoreBucketSizes.get(sbKey) ?? new Set<string>();
+        set.add(size);
+        knownStoreBucketSizes.set(sbKey, set);
       }
-      bucket.sizes.set(size, cur);
+    }
+  }
+
+  // Redistribute pending 'U' stock from partial 1C stores onto their real scale sizes
+  for (const [sbKey, pending] of pendingUByStoreBucket.entries()) {
+    if (pending.ord <= 0 && pending.sld <= 0) continue;
+    const bk = `${pending.macroCategory}__${pending.scale}`;
+    const bucket = ensureBucket(pending.macroCategory, pending.scale);
+    const bw = networkBucketWeights.get(bk);
+    const knownSet = knownStoreBucketSizes.get(sbKey) ?? new Set<string>();
+
+    const fallbackSizes =
+      pending.scale === 'shoes'
+        ? ['37', '38', '39', '40']
+        : pending.scale === 'numeric'
+          ? ['40', '42', '44', '46', '48']
+          : ['S', 'M', 'L', 'XL'];
+
+    const candidateSizes = Array.from(
+      new Set<string>([
+        ...knownSet,
+        ...(bw ? Array.from(bw.keys()) : []),
+      ])
+    ).filter((sz) => (bw?.get(sz) ?? 0) > 0 || knownSet.has(sz));
+
+    const sizesToUse =
+      candidateSizes.length > 0 ? candidateSizes : fallbackSizes;
+
+    const weights = sizesToUse.map((sz) => bw?.get(sz) ?? 1);
+    const sumW = weights.reduce((s, w) => s + w, 0) || sizesToUse.length;
+    const shares = weights.map((w) => (w / sumW) * 100);
+
+    if (pending.ord >= pending.sld) {
+      const addSld = allocateIntegerPieces(shares, pending.sld);
+      const addUnsold = allocateIntegerPieces(shares, pending.ord - pending.sld);
+      sizesToUse.forEach((sz, idx) => {
+        const o = addSld[idx] + addUnsold[idx];
+        const s = addSld[idx];
+        if (o > 0 || s > 0) addSizeMetric(bucket, sz, o, s);
+      });
+    } else {
+      const addOrd = allocateIntegerPieces(shares, pending.ord);
+      const addSld = allocateIntegerPieces(shares, pending.sld);
+      sizesToUse.forEach((sz, idx) => {
+        if (addOrd[idx] > 0 || addSld[idx] > 0) {
+          addSizeMetric(bucket, sz, addOrd[idx], addSld[idx]);
+        }
+      });
     }
   }
 
@@ -422,6 +603,7 @@ export function computeSizeCurveAnalysis(
       excessUnits,
       avgSellOutPct,
       skuCount: bucket.skuKeys.size,
+      estimatedFromUUnits: bucket.estimatedFromUUnits,
       rows,
     });
   }
@@ -495,12 +677,15 @@ export interface CsvExportTarget {
 }
 
 export interface ColorSizeCurveRow extends SizeCurveRow {
+  modelName: string;
   colorName: string;
   colorCode: string;
   colorSellInTotal: number;
   categorySellInTotal: number;
   sellInCost: number;
   retailCost: number;
+  unitWhs: number;
+  unitRtl: number;
 }
 
 export interface ColorSizeCurveGroup {
@@ -563,6 +748,8 @@ export function computeColorSizeCurveGroups(
   simulatedBudget = 500
 ): ColorSizeCurveGroup[] {
   type CellMetrics = {
+    modelName: string;
+    modelKey: string;
     colorName: string;
     colorCode: string;
     colorKey: string;
@@ -570,6 +757,9 @@ export function computeColorSizeCurveGroups(
     sellIn: number;
     sellInCost: number;
     retailCost: number;
+    fallbackWhsSum: number;
+    fallbackRtlSum: number;
+    fallbackCount: number;
     sold: number;
     excessUnits: number;
     hasDiscrepancy: boolean;
@@ -578,6 +768,7 @@ export function computeColorSizeCurveGroups(
   type Bucket = {
     macroCategory: MacroCategory;
     scale: SizeScaleId;
+    modelSellInTotals: Map<string, number>;
     colorSellInTotals: Map<string, number>;
     cells: Map<string, CellMetrics>;
   };
@@ -586,6 +777,8 @@ export function computeColorSizeCurveGroups(
 
   for (const item of items) {
     const macroCategory = mapCategoryToMacro(item.cat);
+    const modelName = (item.name || '').trim() || '—';
+    const modelKey = modelName.toUpperCase();
     const { colorName, colorCode } = extractColorIdentity(item.color, item.cc);
     const colorKey = `${colorName.toUpperCase()}__${colorCode}`;
     const unitWhs = Number(item.whs || 0);
@@ -605,19 +798,26 @@ export function computeColorSizeCurveGroups(
         bucket = {
           macroCategory,
           scale,
+          modelSellInTotals: new Map(),
           colorSellInTotals: new Map(),
           cells: new Map(),
         };
         buckets.set(bucketKey, bucket);
       }
 
+      bucket.modelSellInTotals.set(
+        modelKey,
+        (bucket.modelSellInTotals.get(modelKey) ?? 0) + ord
+      );
       bucket.colorSellInTotals.set(
         colorKey,
         (bucket.colorSellInTotals.get(colorKey) ?? 0) + ord
       );
 
-      const cellKey = `${colorKey}__${size}`;
+      const cellKey = `${modelKey}__${colorKey}__${size}`;
       const cur = bucket.cells.get(cellKey) ?? {
+        modelName,
+        modelKey,
         colorName,
         colorCode,
         colorKey,
@@ -625,6 +825,9 @@ export function computeColorSizeCurveGroups(
         sellIn: 0,
         sellInCost: 0,
         retailCost: 0,
+        fallbackWhsSum: 0,
+        fallbackRtlSum: 0,
+        fallbackCount: 0,
         sold: 0,
         excessUnits: 0,
         hasDiscrepancy: false,
@@ -632,6 +835,9 @@ export function computeColorSizeCurveGroups(
       cur.sellIn += ord;
       cur.sellInCost += ord * unitWhs;
       cur.retailCost += ord * unitRtl;
+      cur.fallbackWhsSum += unitWhs;
+      cur.fallbackRtlSum += unitRtl;
+      cur.fallbackCount += 1;
       cur.sold += sld;
       if (sld > ord) {
         cur.excessUnits += sld - ord;
@@ -645,6 +851,12 @@ export function computeColorSizeCurveGroups(
 
   for (const [bucketKey, bucket] of buckets.entries()) {
     const sortedCells = Array.from(bucket.cells.values()).sort((a, b) => {
+      if (a.modelKey !== b.modelKey) {
+        const modB = bucket.modelSellInTotals.get(b.modelKey) ?? 0;
+        const modA = bucket.modelSellInTotals.get(a.modelKey) ?? 0;
+        if (modB !== modA) return modB - modA;
+        return a.modelName.localeCompare(b.modelName, 'it');
+      }
       if (a.colorKey !== b.colorKey) {
         const totB = bucket.colorSellInTotals.get(b.colorKey) ?? 0;
         const totA = bucket.colorSellInTotals.get(a.colorKey) ?? 0;
@@ -711,9 +923,23 @@ export function computeColorSizeCurveGroups(
         action = 'cut';
       }
 
+      const unitWhs =
+        v.sellIn > 0
+          ? v.sellInCost / v.sellIn
+          : v.fallbackCount > 0
+            ? v.fallbackWhsSum / v.fallbackCount
+            : 0;
+      const unitRtl =
+        v.sellIn > 0
+          ? v.retailCost / v.sellIn
+          : v.fallbackCount > 0
+            ? v.fallbackRtlSum / v.fallbackCount
+            : 0;
+
       return {
         macroCategory: bucket.macroCategory,
         scale: bucket.scale,
+        modelName: v.modelName,
         colorName: v.colorName,
         colorCode: v.colorCode,
         colorSellInTotal: bucket.colorSellInTotals.get(v.colorKey) ?? v.sellIn,
@@ -722,6 +948,8 @@ export function computeColorSizeCurveGroups(
         sellIn: v.sellIn,
         sellInCost: v.sellInCost,
         retailCost: v.retailCost,
+        unitWhs,
+        unitRtl,
         sold: v.sold,
         stock,
         excessUnits: v.excessUnits,
@@ -764,12 +992,202 @@ export function computeColorSizeCurveGroups(
   return groups;
 }
 
+export interface StoreIntegrityAudit {
+  storeId: string;
+  storeName: string;
+  realSellIn: number;
+  realMatchedSellOut: number;
+  unmatchedSellOut: number;
+  realTotalSellOut: number;
+  storeSoldTotal: number;
+  realStock: number;
+  sizedSellIn: number;
+  sizedSellOut: number;
+  uUnsoldStock: number;
+  storeTotalMismatch: boolean;
+  identicalSellInOut: boolean;
+  partialSizeSource: boolean;
+}
+
+export interface ScopeVerificationResult {
+  passed: boolean;
+  totalSellIn: number;
+  totalMatchedSellOut: number;
+  totalUnmatchedSellOut: number;
+  totalRealSellOut: number;
+  totalStock: number;
+  storeAudits: StoreIntegrityAudit[];
+  partialSizeStores: StoreIntegrityAudit[];
+  identicalStores: StoreIntegrityAudit[];
+  mismatchedStores: StoreIntegrityAudit[];
+  errors: string[];
+}
+
+export interface ExportVerificationResult extends ScopeVerificationResult {
+  exportedRows: number;
+  csvSellIn: number;
+  csvSellOut: number;
+  csvStock: number;
+  filename: string;
+  downloadTriggered: boolean;
+}
+
+export function verifyScopeSellOutIntegrity(
+  stores: StoreRecord[],
+  items: ProductItem[],
+  macroFilter: MacroCategory | 'all' = 'all',
+  scaleFilter: SizeScaleId | 'all' = 'all',
+  isLineFiltered = false
+): ScopeVerificationResult {
+  const storeAudits: StoreIntegrityAudit[] = [];
+  let totalSellIn = 0;
+  let totalMatchedSellOut = 0;
+  let totalUnmatchedSellOut = 0;
+  let totalStock = 0;
+
+  for (const st of stores) {
+    const stItems = items.filter((i) => i.storeId === st.id);
+    if (stItems.length === 0 && st.unmatched === 0) continue;
+
+    let realSellIn = 0;
+    let realMatchedSellOut = 0;
+    let realStock = 0;
+    let sizedSellIn = 0;
+    let sizedSellOut = 0;
+    let uUnsoldStock = 0;
+    let fullStoreMatchedOut = 0;
+    let fullStoreSellIn = 0;
+
+    for (const item of stItems) {
+      const macroCategory = mapCategoryToMacro(item.cat);
+      for (const [rawSize, [rawOrd, rawSld]] of Object.entries(item.sizes)) {
+        const ord = Number(rawOrd || 0);
+        const sld = Number(rawSld || 0);
+        if (ord <= 0 && sld <= 0) continue;
+
+        fullStoreSellIn += ord;
+        fullStoreMatchedOut += sld;
+
+        const size = rawSize.trim().toUpperCase() || 'U';
+        const scale = detectSizeScale(size, macroCategory);
+        if (macroFilter !== 'all' && macroCategory !== macroFilter) continue;
+        if (scaleFilter !== 'all' && scale !== scaleFilter) continue;
+
+        realSellIn += ord;
+        realMatchedSellOut += sld;
+        realStock += Math.max(ord - sld, 0);
+
+        if (size === 'U') {
+          if (macroCategory !== 'Accessori/Taglia Unica' && ord > sld) {
+            uUnsoldStock += ord - sld;
+          }
+        } else {
+          sizedSellIn += ord;
+          sizedSellOut += sld;
+        }
+      }
+    }
+
+    const unmatchedSellOut =
+      !isLineFiltered && macroFilter === 'all' && scaleFilter === 'all'
+        ? st.unmatched
+        : 0;
+    const realTotalSellOut = realMatchedSellOut + unmatchedSellOut;
+    const isUnfiltered =
+      !isLineFiltered && macroFilter === 'all' && scaleFilter === 'all';
+    const storeTotalMismatch =
+      isUnfiltered && st.soldTotal !== fullStoreMatchedOut + st.unmatched;
+    const identicalSellInOut =
+      fullStoreSellIn > 0 && fullStoreSellIn === fullStoreMatchedOut;
+    const partialSizeSource =
+      sizedSellIn > 0 && sizedSellIn === sizedSellOut && uUnsoldStock > 0;
+
+    totalSellIn += realSellIn;
+    totalMatchedSellOut += realMatchedSellOut;
+    totalUnmatchedSellOut += unmatchedSellOut;
+    totalStock += realStock;
+
+    storeAudits.push({
+      storeId: st.id,
+      storeName: st.groupName ? `${st.name} · ${st.groupName}` : st.name,
+      realSellIn,
+      realMatchedSellOut,
+      unmatchedSellOut,
+      realTotalSellOut,
+      storeSoldTotal: st.soldTotal,
+      realStock,
+      sizedSellIn,
+      sizedSellOut,
+      uUnsoldStock,
+      storeTotalMismatch,
+      identicalSellInOut,
+      partialSizeSource,
+    });
+  }
+
+  const mismatchedStores = storeAudits.filter((a) => a.storeTotalMismatch);
+  const identicalStores = storeAudits.filter((a) => a.identicalSellInOut);
+  const partialSizeStores = storeAudits.filter((a) => a.partialSizeSource);
+
+  const errors: string[] = [];
+  for (const m of mismatchedStores) {
+    errors.push(
+      `${m.storeName}: soldTotal (${m.storeSoldTotal}) != sell-out reale (${m.realTotalSellOut})`
+    );
+  }
+  for (const eq of identicalStores) {
+    errors.push(
+      `${eq.storeName}: Sell-In (${eq.realSellIn}) identico al Sell-Out (${eq.realMatchedSellOut})`
+    );
+  }
+
+  return {
+    passed: errors.length === 0,
+    totalSellIn,
+    totalMatchedSellOut,
+    totalUnmatchedSellOut,
+    totalRealSellOut: totalMatchedSellOut + totalUnmatchedSellOut,
+    totalStock,
+    storeAudits,
+    partialSizeStores,
+    identicalStores,
+    mismatchedStores,
+    errors,
+  };
+}
+
+function parseSemicolonCsvRow(line: string): string[] {
+  const cols: string[] = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ';' && !inQuotes) {
+      cols.push(cur);
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  cols.push(cur);
+  return cols;
+}
+
 export function exportSizeCurveCsv({
   groups,
   items,
+  stores,
   simulatedBudget = 500,
   macroFilter = 'all',
   scaleFilter = 'all',
+  isLineFiltered = false,
   scopeName,
   scopeCode,
   fileLabel,
@@ -780,9 +1198,11 @@ export function exportSizeCurveCsv({
 }: {
   groups: SizeCurveGroup[];
   items?: ProductItem[];
+  stores?: StoreRecord[];
   simulatedBudget?: number;
   macroFilter?: MacroCategory | 'all';
   scaleFilter?: SizeScaleId | 'all';
+  isLineFiltered?: boolean;
   scopeName: string;
   scopeCode: string;
   fileLabel?: string;
@@ -796,31 +1216,19 @@ export function exportSizeCurveCsv({
     scaleFilter: SizeScaleId | 'all';
   };
   storesById?: Map<string, StoreRecord>;
-}) {
+}): ExportVerificationResult {
   const headers = [
-    'Codice_Negozio',
     'Nome_Punto_Vendita',
     'Categoria_Merceologica',
-    'Scala_Taglie',
-    'Colore',
+    'Modello',
     'Codice_Colore',
     'Taglia',
     'Pezzi_Ordinati_Sell_In',
     'Costo_Sell_In_EUR',
-    'Costo_Retail_EUR',
-    'Totale_Pezzi_Ordinati_Colore',
-    'Totale_Pezzi_Ordinati_Categoria',
-    'Venduto_1_12_Pz',
+    'Prezzo_Sell_Out_EUR',
+    'Pezzi_venduti_Sell_Out',
     'Giacenza_Attuale_Pz',
     'Sell_Out_Pct',
-    'Media_Categoria_Pct',
-    'Curva_Attuale_Pct',
-    'Quota_Venduto_Reale_Pct',
-    'Nuova_Curva_Consigliata_Pct',
-    'Delta_Pct',
-    'Ordine_Simulato_Pz',
-    'Azione_Buyer',
-    'Data_Taglio',
   ];
 
   const esc = (v: unknown) => {
@@ -831,9 +1239,13 @@ export function exportSizeCurveCsv({
     return s;
   };
 
+  const fmtPctClean = (pct: number): string | number => {
+    const rounded1 = Math.round(pct * 10) / 10;
+    return Number.isInteger(rounded1) ? rounded1 : fmtCsvDecimal(rounded1, 1);
+  };
+
   const pushColorGroupRows = (
     rowsOut: string[],
-    targetCode: string,
     targetName: string,
     colorGroups: ColorSizeCurveGroup[],
     activeMacro: MacroCategory | 'all',
@@ -842,33 +1254,22 @@ export function exportSizeCurveCsv({
     for (const grp of colorGroups) {
       if (activeMacro !== 'all' && grp.macroCategory !== activeMacro) continue;
       if (activeScale !== 'all' && grp.scale !== activeScale) continue;
-      const scaleLabel = getScaleLabel(grp.scale, lang);
       for (const r of grp.rows) {
+        const unitSellInCost = Math.round(r.unitWhs);
+        const unitSellOutPrice = Math.round(r.unitRtl);
         rowsOut.push(
           [
-            targetCode,
             targetName,
             r.macroCategory,
-            scaleLabel,
-            r.colorName,
+            r.modelName,
             r.colorCode,
             r.size,
             r.sellIn,
-            fmtCsvDecimal(r.sellInCost, 2),
-            fmtCsvDecimal(r.retailCost, 2),
-            r.colorSellInTotal,
-            r.categorySellInTotal,
+            unitSellInCost,
+            unitSellOutPrice,
             r.sold,
             r.stock,
-            fmtCsvDecimal(r.sellOutPct, 1),
-            fmtCsvDecimal(r.categoryAvgPct, 1),
-            fmtCsvDecimal(r.currentSharePct, 1),
-            fmtCsvDecimal(r.realSoldSharePct, 1),
-            fmtCsvDecimal(r.recommendedSharePct, 1),
-            fmtCsvDecimal(r.deltaPct, 1),
-            r.simulatedQty,
-            formatActionLabel(r, lang),
-            cutOffDate,
+            fmtPctClean(r.sellOutPct),
           ]
             .map(esc)
             .join(';')
@@ -878,6 +1279,21 @@ export function exportSizeCurveCsv({
   };
 
   const rowsOut: string[] = [];
+  let expectedExportStock = 0;
+
+  const sumGroupStock = (
+    colorGroups: ColorSizeCurveGroup[],
+    activeMacro: MacroCategory | 'all',
+    activeScale: SizeScaleId | 'all'
+  ) => {
+    let acc = 0;
+    for (const grp of colorGroups) {
+      if (activeMacro !== 'all' && grp.macroCategory !== activeMacro) continue;
+      if (activeScale !== 'all' && grp.scale !== activeScale) continue;
+      acc += grp.totalStock;
+    }
+    return acc;
+  };
 
   if (multiStoreTargets) {
     for (const st of multiStoreTargets.stores) {
@@ -887,10 +1303,15 @@ export function exportSizeCurveCsv({
         stItems,
         multiStoreTargets.simulatedBudget
       );
+      expectedExportStock += sumGroupStock(
+        stColorGroups,
+        multiStoreTargets.macroFilter,
+        multiStoreTargets.scaleFilter
+      );
+      const storeLabel = st.groupName ? `${st.name} · ${st.groupName}` : st.name;
       pushColorGroupRows(
         rowsOut,
-        st.code,
-        st.name,
+        storeLabel,
         stColorGroups,
         multiStoreTargets.macroFilter,
         multiStoreTargets.scaleFilter
@@ -898,9 +1319,9 @@ export function exportSizeCurveCsv({
     }
   } else if (items && items.length > 0) {
     const scopeColorGroups = computeColorSizeCurveGroups(items, simulatedBudget);
+    expectedExportStock = sumGroupStock(scopeColorGroups, macroFilter, scaleFilter);
     pushColorGroupRows(
       rowsOut,
-      scopeCode,
       scopeName,
       scopeColorGroups,
       macroFilter,
@@ -908,33 +1329,21 @@ export function exportSizeCurveCsv({
     );
   } else {
     for (const grp of groups) {
-      const scaleLabel = getScaleLabel(grp.scale, lang);
+      expectedExportStock += grp.totalStock;
       for (const r of grp.rows) {
         rowsOut.push(
           [
-            scopeCode,
             scopeName,
             r.macroCategory,
-            scaleLabel,
             '—',
             '—',
             r.size,
             r.sellIn,
-            fmtCsvDecimal(0, 2),
-            fmtCsvDecimal(0, 2),
-            r.sellIn,
-            grp.totalSellIn,
+            0,
+            0,
             r.sold,
             r.stock,
-            fmtCsvDecimal(r.sellOutPct, 1),
-            fmtCsvDecimal(r.categoryAvgPct, 1),
-            fmtCsvDecimal(r.currentSharePct, 1),
-            fmtCsvDecimal(r.realSoldSharePct, 1),
-            fmtCsvDecimal(r.recommendedSharePct, 1),
-            fmtCsvDecimal(r.deltaPct, 1),
-            r.simulatedQty,
-            formatActionLabel(r, lang),
-            cutOffDate,
+            fmtPctClean(r.sellOutPct),
           ]
             .map(esc)
             .join(';')
@@ -944,14 +1353,111 @@ export function exportSizeCurveCsv({
   }
 
   void storesById;
+  void lang;
+  const filename = `Curva_Taglie_Ottimizzata_${sanitizeFileToken(fileLabel || scopeName || scopeCode)}_${cutOffDate}.csv`;
   const csvContent = '\uFEFF' + [headers.join(';'), ...rowsOut].join('\r\n');
-  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Curva_Taglie_Ottimizzata_${sanitizeFileToken(fileLabel || scopeName || scopeCode)}_${cutOffDate}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+
+  // Loop di verifica integrità sui dati esportati vs dati reali
+  const targetStores = multiStoreTargets?.stores ?? stores ?? [];
+  const targetItems = multiStoreTargets?.items ?? items ?? [];
+  const targetMacro = multiStoreTargets?.macroFilter ?? macroFilter;
+  const targetScale = multiStoreTargets?.scaleFilter ?? scaleFilter;
+
+  const integrityAudit: ScopeVerificationResult =
+    targetStores.length > 0 && targetItems.length > 0
+      ? verifyScopeSellOutIntegrity(
+          targetStores,
+          targetItems,
+          targetMacro,
+          targetScale,
+          isLineFiltered
+        )
+      : {
+          passed: true,
+          totalSellIn: groups.reduce((s, g) => s + g.totalSellIn, 0),
+          totalMatchedSellOut: groups.reduce((s, g) => s + g.totalSold, 0),
+          totalUnmatchedSellOut: 0,
+          totalRealSellOut: groups.reduce((s, g) => s + g.totalSold, 0),
+          totalStock: groups.reduce((s, g) => s + g.totalStock, 0),
+          storeAudits: [],
+          partialSizeStores: [],
+          identicalStores: [],
+          mismatchedStores: [],
+          errors: [],
+        };
+
+  let csvSellIn = 0;
+  let csvSellOut = 0;
+  let csvStock = 0;
+  const loopErrors = [...integrityAudit.errors];
+
+  const idxModel = headers.indexOf('Modello');
+  const idxColor = headers.indexOf('Codice_Colore');
+  const idxSize = headers.indexOf('Taglia');
+  const idxIn = headers.indexOf('Pezzi_Ordinati_Sell_In');
+  const idxOut = headers.indexOf('Pezzi_venduti_Sell_Out');
+  const idxStock = headers.indexOf('Giacenza_Attuale_Pz');
+
+  const csvLines = csvContent.replace(/^\uFEFF/, '').split('\r\n');
+  for (let i = 1; i < csvLines.length; i++) {
+    if (!csvLines[i]) continue;
+    const cols = parseSemicolonCsvRow(csvLines[i]);
+    if (cols.length !== headers.length) {
+      loopErrors.push(`Riga ${i + 1}: attese ${headers.length} colonne, trovate ${cols.length}`);
+      continue;
+    }
+    const rowIn = Number(cols[idxIn]) || 0;
+    const rowOut = Number(cols[idxOut]) || 0;
+    const rowStock = Number(cols[idxStock]) || 0;
+    const expectedRowStock = Math.max(rowIn - rowOut, 0);
+    if (rowStock !== expectedRowStock) {
+      loopErrors.push(
+        `Riga ${i + 1} (${cols[idxModel]} ${cols[idxColor]} ${cols[idxSize]}): giacenza ${rowStock} != ${expectedRowStock}`
+      );
+    }
+    csvSellIn += rowIn;
+    csvSellOut += rowOut;
+    csvStock += rowStock;
+  }
+
+  if (csvSellIn !== integrityAudit.totalSellIn) {
+    loopErrors.push(
+      `Somma CSV Sell-In (${csvSellIn}) != Sell-In reale (${integrityAudit.totalSellIn})`
+    );
+  }
+  if (csvSellOut !== integrityAudit.totalMatchedSellOut) {
+    loopErrors.push(
+      `Somma CSV Sell-Out (${csvSellOut}) != Sell-Out reale abbinato (${integrityAudit.totalMatchedSellOut})`
+    );
+  }
+  if (csvStock !== expectedExportStock) {
+    loopErrors.push(
+      `Somma CSV Giacenza (${csvStock}) != Giacenza attesa (${expectedExportStock})`
+    );
+  }
+
+  const passed = loopErrors.length === 0;
+  if (passed) {
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  return {
+    ...integrityAudit,
+    passed,
+    errors: loopErrors,
+    exportedRows: rowsOut.length,
+    csvSellIn,
+    csvSellOut,
+    csvStock,
+    filename,
+    downloadTriggered: passed,
+  };
 }

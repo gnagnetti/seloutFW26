@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowDownRight,
   ArrowUpRight,
   CheckCircle2,
   Download,
+  ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react';
 import type { Lang, ProductItem, StoreRecord } from '../types/retail';
@@ -17,7 +18,9 @@ import {
   formatActionLabel,
   getMacroLabel,
   getScaleLabel,
+  verifyScopeSellOutIntegrity,
   type BuyerActionType,
+  type ExportVerificationResult,
   type MacroCategory,
   type SizeCurveGroup,
   type SizeCurveRow,
@@ -29,6 +32,7 @@ interface SizeCurveOptimizerProps {
   allItems: ProductItem[];
   stores: StoreRecord[];
   selectedStoreIds: string[];
+  isLineFiltered?: boolean;
   scopeName: string;
   scopeCode: string;
   lang: Lang;
@@ -174,6 +178,7 @@ export function SizeCurveOptimizer({
   allItems,
   stores,
   selectedStoreIds,
+  isLineFiltered = false,
   scopeName,
   scopeCode,
   lang,
@@ -184,16 +189,18 @@ export function SizeCurveOptimizer({
   const [macroFilter, setMacroFilter] = useState<MacroCategory | 'all'>('all');
   const [scaleFilter, setScaleFilter] = useState<SizeScaleId | 'all'>('all');
   const [simulatedBudgetInput, setSimulatedBudgetInput] = useState<string>('500');
+  const [exportVerification, setExportVerification] =
+    useState<ExportVerificationResult | null>(null);
 
   const simulatedBudget = Math.max(0, Math.round(Number(simulatedBudgetInput) || 0));
 
   const scopeAnalysis = useMemo(
-    () => computeSizeCurveAnalysis(items, simulatedBudget),
-    [items, simulatedBudget]
+    () => computeSizeCurveAnalysis(items, simulatedBudget, allItems),
+    [items, simulatedBudget, allItems]
   );
 
   const benchmarkAnalysis = useMemo(
-    () => computeSizeCurveAnalysis(allItems, 0),
+    () => computeSizeCurveAnalysis(allItems, 0, allItems),
     [allItems]
   );
 
@@ -259,6 +266,22 @@ export function SizeCurveOptimizer({
     return stores.filter((s) => set.has(s.id));
   }, [stores, selectedStoreIds]);
 
+  const scopeIntegrity = useMemo(
+    () =>
+      verifyScopeSellOutIntegrity(
+        selectedStoresList,
+        items,
+        macroFilter,
+        scaleFilter,
+        isLineFiltered
+      ),
+    [selectedStoresList, items, macroFilter, scaleFilter, isLineFiltered]
+  );
+
+  useEffect(() => {
+    setExportVerification(null);
+  }, [selectedStoreIds, macroFilter, scaleFilter, items]);
+
   const retailerFileLabel = useMemo(() => {
     if (selectedStoresList.length === 1) {
       const st = selectedStoresList[0];
@@ -286,23 +309,27 @@ export function SizeCurveOptimizer({
   }, [selectedStoresList, stores.length, lang, scopeName, scopeCode]);
 
   const handleExportScopeCsv = () => {
-    exportSizeCurveCsv({
+    const res = exportSizeCurveCsv({
       groups: visibleGroups,
       items,
+      stores: selectedStoresList,
       simulatedBudget,
       macroFilter,
       scaleFilter,
+      isLineFiltered,
       scopeName,
       scopeCode,
       fileLabel: retailerFileLabel,
       lang,
       cutOffDate: '2026-12-01',
     });
+    setExportVerification(res);
   };
 
   const handleExportMultiStoreCsv = () => {
-    exportSizeCurveCsv({
+    const res = exportSizeCurveCsv({
       groups: visibleGroups,
+      isLineFiltered,
       scopeName,
       scopeCode: `${scopeCode}_DETTAGLIO_NEGOZI`,
       fileLabel: `${retailerFileLabel}_Dettaglio_Negozi`,
@@ -316,6 +343,7 @@ export function SizeCurveOptimizer({
         scaleFilter,
       },
     });
+    setExportVerification(res);
   };
 
   return (
@@ -417,6 +445,158 @@ export function SizeCurveOptimizer({
               />
             </label>
           </div>
+        </div>
+
+        {/* Loop di verifica integrità dati Sell-In / Sell-Out reali */}
+        <div
+          className={`mt-4 rounded-lg border px-3.5 py-2.5 text-xs ${
+            !scopeIntegrity.passed || (exportVerification && !exportVerification.passed)
+              ? 'border-destructive/40 bg-destructive/10 text-destructive'
+              : scopeIntegrity.partialSizeStores.length > 0
+                ? 'border-amber-500/35 bg-amber-500/8 text-foreground'
+                : 'border-emerald-500/30 bg-emerald-500/8 text-foreground'
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 font-medium">
+              {!scopeIntegrity.passed || (exportVerification && !exportVerification.passed) ? (
+                <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
+              ) : (
+                <ShieldCheck
+                  className={`h-4 w-4 shrink-0 ${
+                    scopeIntegrity.partialSizeStores.length > 0
+                      ? 'text-amber-700'
+                      : 'text-emerald-700'
+                  }`}
+                />
+              )}
+              <span>
+                {!scopeIntegrity.passed
+                  ? lang === 'ru'
+                    ? 'Ошибка проверки целостности данных Sell-Out'
+                    : 'Anomalia rilevata nel loop di verifica dati Sell-Out'
+                  : lang === 'ru'
+                    ? 'Проверка реальных данных Sell-In / Sell-Out пройдена'
+                    : 'Loop verifica dati reali Sell-In / Sell-Out superato'}
+              </span>
+            </div>
+
+            <div className="font-mono text-[11px] tabular-nums text-muted-foreground">
+              Sell-In{' '}
+              <b className="text-foreground">
+                {scopeIntegrity.totalSellIn.toLocaleString('it-IT')}
+              </b>{' '}
+              · Sell-Out{' '}
+              <b className="text-foreground">
+                {scopeIntegrity.totalMatchedSellOut.toLocaleString('it-IT')}
+              </b>
+              {scopeIntegrity.totalUnmatchedSellOut > 0 && (
+                <>
+                  {' '}
+                  (+{scopeIntegrity.totalUnmatchedSellOut.toLocaleString('it-IT')}{' '}
+                  {lang === 'ru' ? 'вне заказа' : 'fuori ordine'} ={' '}
+                  <b className="text-foreground">
+                    {scopeIntegrity.totalRealSellOut.toLocaleString('it-IT')}
+                  </b>
+                  )
+                </>
+              )}{' '}
+              · {lang === 'ru' ? 'Остаток' : 'Giacenza'}{' '}
+              <b className="text-foreground">
+                {scopeIntegrity.totalStock.toLocaleString('it-IT')}
+              </b>
+            </div>
+          </div>
+
+          {scopeIntegrity.errors.length > 0 && (
+            <ul className="mt-1.5 list-disc pl-5 text-[11px] text-destructive">
+              {scopeIntegrity.errors.map((err, i) => (
+                <li key={i}>{err}</li>
+              ))}
+            </ul>
+          )}
+
+          {scopeIntegrity.partialSizeStores.length > 0 && (
+            <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+              {lang === 'ru' ? (
+                <>
+                  <b className="text-foreground">Детализация размеров:</b> в отчете 1С по{' '}
+                  {scopeIntegrity.partialSizeStores.map((s) => s.storeName).join(', ')} указаны
+                  только размеры проданных единиц — поэтому в строках с размерами Sell-In и
+                  Sell-Out совпадают (
+                  {scopeIntegrity.partialSizeStores
+                    .map(
+                      (s) =>
+                        `${s.storeName.split(' · ')[0]}: ${s.sizedSellIn}/${s.sizedSellOut} шт.`
+                    )
+                    .join('; ')}
+                  ), а непроданный остаток (
+                  {scopeIntegrity.partialSizeStores
+                    .map((s) => `${s.uUnsoldStock} шт. в U из ${s.realStock} шт. всего`)
+                    .join('; ')}
+                  ) суммирован в строке <code className="font-mono">Taglia = U</code>. Итоги
+                  бутика корректны (
+                  {scopeIntegrity.partialSizeStores
+                    .map(
+                      (s) =>
+                        `${s.storeName.split(' · ')[0]}: ${s.realSellIn} Sell-In / ${s.realTotalSellOut} Sell-Out`
+                    )
+                    .join('; ')}
+                  ).
+                </>
+              ) : (
+                <>
+                  <b className="text-foreground">Nota dettaglio taglie 1C:</b> per{' '}
+                  {scopeIntegrity.partialSizeStores.map((s) => s.storeName).join(', ')} il file
+                  sorgente riporta solo le taglie dei capi venduti; nelle righe con taglia (S–XL,
+                  40–48, 37–40) Sell-In e Sell-Out coincidono (
+                  {scopeIntegrity.partialSizeStores
+                    .map(
+                      (s) =>
+                        `${s.storeName.split(' · ')[0]}: ${s.sizedSellIn}/${s.sizedSellOut} pz`
+                    )
+                    .join('; ')}
+                  ), mentre l&apos;invenduto (
+                  {scopeIntegrity.partialSizeStores
+                    .map((s) => `${s.uUnsoldStock} pz in U su ${s.realStock} pz giacenza`)
+                    .join('; ')}
+                  ) è aggregato in <code className="font-mono">Taglia = U</code>. I totali reali
+                  restano esatti (
+                  {scopeIntegrity.partialSizeStores
+                    .map(
+                      (s) =>
+                        `${s.storeName.split(' · ')[0]}: ${s.realSellIn} Sell-In / ${s.realTotalSellOut} Sell-Out`
+                    )
+                    .join('; ')}
+                  ).
+                </>
+              )}
+            </p>
+          )}
+
+          {exportVerification && (
+            <div
+              className={`mt-2 border-t pt-2 text-[11px] font-mono tabular-nums ${
+                exportVerification.passed
+                  ? 'border-emerald-500/25 text-emerald-800'
+                  : 'border-destructive/30 text-destructive'
+              }`}
+            >
+              {exportVerification.passed ? (
+                <span>
+                  {lang === 'ru'
+                    ? `CSV проверен и выгружен (${exportVerification.exportedRows} строк): Sell-In ${exportVerification.csvSellIn} · Sell-Out ${exportVerification.csvSellOut} · Остаток ${exportVerification.csvStock} (${exportVerification.filename})`
+                    : `CSV verificato e scaricato (${exportVerification.exportedRows} righe): Sell-In ${exportVerification.csvSellIn.toLocaleString('it-IT')} · Sell-Out ${exportVerification.csvSellOut.toLocaleString('it-IT')} · Giacenza ${exportVerification.csvStock.toLocaleString('it-IT')} (${exportVerification.filename})`}
+                </span>
+              ) : (
+                <span>
+                  {lang === 'ru'
+                    ? `Выгрузка заблокирована проверкой CSV: ${exportVerification.errors.join(' | ')}`
+                    : `Download CSV bloccato dal loop di verifica: ${exportVerification.errors.join(' | ')}`}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -530,6 +710,16 @@ export function SizeCurveOptimizer({
                         {dict.card.sold} {group.totalSold.toLocaleString('it-IT')}{' '}
                         {dict.card.pcs} ({group.avgSellOutPct.toFixed(1)}%)
                       </span>
+                      {group.estimatedFromUUnits > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-amber-700 font-medium">
+                            {lang === 'ru'
+                              ? `${group.estimatedFromUUnits} шт. 'U' 1С распределено по кривой сети`
+                              : `${group.estimatedFromUUnits} pz 'U' 1C ripartiti su curva rete`}
+                          </span>
+                        </>
+                      )}
                     </div>
                   </div>
                 </div>
