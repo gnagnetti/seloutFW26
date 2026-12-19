@@ -18,9 +18,12 @@ import {
   formatActionLabel,
   getMacroLabel,
   getScaleLabel,
+  verifyFinalSoldChart,
   verifyScopeSellOutIntegrity,
+  verifySizeCurvePies,
   type BuyerActionType,
   type ExportVerificationResult,
+  type FinalChartVerificationResult,
   type MacroCategory,
   type SizeCurveGroup,
   type SizeCurveRow,
@@ -74,6 +77,194 @@ function ActionBadge({ row, lang }: { row: SizeCurveRow; lang: Lang }) {
   );
 }
 
+function describePieSector(
+  cx: number,
+  cy: number,
+  r: number,
+  startAngleDeg: number,
+  endAngleDeg: number
+): string {
+  const startRad = ((startAngleDeg - 90) * Math.PI) / 180;
+  const endRad = ((endAngleDeg - 90) * Math.PI) / 180;
+  const x1 = cx + r * Math.cos(startRad);
+  const y1 = cy + r * Math.sin(startRad);
+  const x2 = cx + r * Math.cos(endRad);
+  const y2 = cy + r * Math.sin(endRad);
+  const largeArcFlag = endAngleDeg - startAngleDeg > 180 ? 1 : 0;
+  return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArcFlag} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
+}
+
+function SizePieCard({
+  row,
+  sellOutLabel,
+  remainingLabel,
+  lang,
+}: {
+  row: SizeCurveRow;
+  sellOutLabel: string;
+  remainingLabel: string;
+  lang: Lang;
+}) {
+  const remainingStock = Math.max(row.sellIn - row.sold, 0);
+  const ratio =
+    row.sellIn > 0
+      ? Math.min(Math.max(row.sold / row.sellIn, 0), 1)
+      : row.sold > 0
+        ? 1
+        : 0;
+  const sweepDeg = ratio * 360;
+  const graySweepDeg = 360 - sweepDeg;
+  const sizePx = 96;
+  const center = sizePx / 2;
+  const radius = 44;
+  const unitSuffix = lang === 'ru' ? 'шт.' : 'pz';
+
+  // Centroid for red slice label (Sell-Out)
+  const midAngleRad = ((sweepDeg / 2 - 90) * Math.PI) / 180;
+  const labelX = center + radius * 0.56 * Math.cos(midAngleRad);
+  const labelY = center + radius * 0.56 * Math.sin(midAngleRad);
+
+  // Centroid for gray slice label (Rimanenze = Sell-In - Sell-Out)
+  const grayMidAngleRad = ((180 + sweepDeg / 2 - 90) * Math.PI) / 180;
+  const grayLabelX = center + radius * 0.56 * Math.cos(grayMidAngleRad);
+  const grayLabelY = center + radius * 0.56 * Math.sin(grayMidAngleRad);
+
+  return (
+    <div className="flex flex-col items-center rounded-lg border border-border/70 bg-muted/15 px-3 py-3 text-center">
+      <div className="flex items-center gap-1.5">
+        <span className="font-mono text-sm font-bold text-foreground">
+          {row.size}
+        </span>
+        <span
+          className={`font-mono text-xs tabular-nums ${
+            row.sold > row.sellIn
+              ? 'text-amber-700 font-semibold'
+              : row.sold > 0
+                ? 'text-primary font-semibold'
+                : 'text-muted-foreground'
+          }`}
+        >
+          {row.sellOutPct.toFixed(1)}%
+        </span>
+      </div>
+
+      <div className="my-2.5">
+        <svg
+          width={sizePx}
+          height={sizePx}
+          viewBox={`0 0 ${sizePx} ${sizePx}`}
+          role="img"
+          aria-label={`${row.size}: Sell-In ${row.sellIn}, ${sellOutLabel} ${row.sold}, ${remainingLabel} ${remainingStock} (${row.sellOutPct.toFixed(1)}%)`}
+          className="overflow-visible"
+        >
+          {/* Base full pie = Rimanenze Sell-In - Sell-Out (grigio chiaro) */}
+          <circle
+            cx={center}
+            cy={center}
+            r={radius}
+            className="fill-muted-foreground/25"
+          >
+            <title>{`${row.size} · ${remainingLabel}: ${remainingStock} ${unitSuffix} (Sell-In ${row.sellIn} − Sell-Out ${row.sold})`}</title>
+          </circle>
+
+          {/* Red sector = Sell-Out */}
+          {sweepDeg >= 359.5 ? (
+            <circle cx={center} cy={center} r={radius} className="fill-primary">
+              <title>{`${row.size} · ${sellOutLabel}: ${row.sold} ${unitSuffix} (${row.sellOutPct.toFixed(1)}%)`}</title>
+            </circle>
+          ) : sweepDeg > 0.5 ? (
+            <path
+              d={describePieSector(center, center, radius, 0, sweepDeg)}
+              className="fill-primary"
+              stroke="white"
+              strokeWidth={1.5}
+              strokeLinejoin="round"
+            >
+              <title>{`${row.size} · ${sellOutLabel}: ${row.sold} ${unitSuffix} (${row.sellOutPct.toFixed(1)}%)`}</title>
+            </path>
+          ) : null}
+
+          {/* Label inside gray slice = Rimanenze (Sell-In - Sell-Out) */}
+          {sweepDeg <= 0.5 && (
+            <text
+              x={center}
+              y={center}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className="fill-foreground font-mono text-[11px] font-bold pointer-events-none"
+            >
+              {remainingStock.toLocaleString('it-IT')}
+            </text>
+          )}
+          {sweepDeg > 0.5 && graySweepDeg >= 34 && remainingStock > 0 && (
+            <text
+              x={grayLabelX}
+              y={grayLabelY}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className="fill-foreground font-mono text-[10px] font-bold pointer-events-none"
+            >
+              {remainingStock.toLocaleString('it-IT')}
+            </text>
+          )}
+
+          {/* Label inside red slice = Sell-Out */}
+          {sweepDeg >= 34 && sweepDeg < 359.5 && (
+            <text
+              x={labelX}
+              y={labelY}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className="fill-primary-foreground font-mono text-[10px] font-bold pointer-events-none"
+            >
+              {row.sold.toLocaleString('it-IT')}
+            </text>
+          )}
+          {sweepDeg >= 359.5 && (
+            <text
+              x={center}
+              y={center}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className="fill-primary-foreground font-mono text-[11px] font-bold pointer-events-none"
+            >
+              {row.sold.toLocaleString('it-IT')}
+            </text>
+          )}
+        </svg>
+      </div>
+
+      {/* Etichette esplicite delle quantità Sell-In, Sell-Out (rosso) e Rimanenze (grigio chiaro) */}
+      <div className="w-full space-y-1 border-t border-border/60 pt-2 font-mono text-[11px] tabular-nums">
+        <div className="flex items-center justify-between gap-2 text-muted-foreground">
+          <span>Sell-In</span>
+          <b className="text-foreground">
+            {row.sellIn.toLocaleString('it-IT')} {unitSuffix}
+          </b>
+        </div>
+        <div className="flex items-center justify-between gap-2 text-primary">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-primary shrink-0" />
+            <span className="font-medium">Sell-Out</span>
+          </span>
+          <b className="font-semibold">
+            {row.sold.toLocaleString('it-IT')} {unitSuffix}
+          </b>
+        </div>
+        <div className="flex items-center justify-between gap-2 text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-muted-foreground/35 shrink-0" />
+            <span>{remainingLabel}</span>
+          </span>
+          <b className="text-foreground">
+            {remainingStock.toLocaleString('it-IT')} {unitSuffix}
+          </b>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ComparativeBarChart({
   group,
   lang,
@@ -82,22 +273,23 @@ function ComparativeBarChart({
   lang: Lang;
 }) {
   const dict = t(lang).sizeCurve;
-  const maxPct = Math.max(
-    10,
-    ...group.rows.flatMap((r) => [r.currentSharePct, r.recommendedSharePct])
-  );
+  const remainingLabel = lang === 'ru' ? 'Остаток' : 'Rimanenze';
+  const remainingLegend =
+    lang === 'ru'
+      ? 'Остаток (Sell-In − Sell-Out)'
+      : 'Rimanenze (Sell-In − Sell-Out)';
 
   return (
     <div className="border-t border-border pt-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-muted-foreground/35" />
-            <span>{dict.currentCurve}</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+            <span className="font-medium text-foreground">{dict.sellOutBarLabel}</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-xs bg-primary" />
-            <span className="font-medium text-foreground">{dict.recommendedCurve}</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/35" />
+            <span>{remainingLegend}</span>
           </span>
         </div>
         <span className="font-mono tabular-nums">
@@ -105,71 +297,237 @@ function ComparativeBarChart({
         </span>
       </div>
 
-      <div className="overflow-x-auto pb-1">
-        <div
-          className="grid items-end gap-3 pt-4"
-          style={{
-            gridTemplateColumns: `repeat(${Math.max(group.rows.length, 1)}, minmax(64px, 1fr))`,
-            minHeight: '164px',
-          }}
-        >
-          {group.rows.map((r) => {
-            const curHeight = Math.max(4, Math.round((r.currentSharePct / maxPct) * 108));
-            const recHeight = Math.max(4, Math.round((r.recommendedSharePct / maxPct) * 108));
-            const deltaPositive = r.deltaPct >= 0.05;
-            const deltaNegative = r.deltaPct <= -0.05;
-
-            return (
-              <div
-                key={r.size}
-                className="flex flex-col items-center gap-1.5 text-center"
-              >
-                <div className="flex items-end justify-center gap-1.5 h-[126px]">
-                  <div className="flex flex-col items-center justify-end h-full">
-                    <span className="mb-1 font-mono text-[10px] text-muted-foreground tabular-nums">
-                      {r.currentSharePct.toFixed(1)}
-                    </span>
-                    <div
-                      className="w-4 rounded-t bg-muted-foreground/30 transition-all"
-                      style={{ height: `${curHeight}px` }}
-                      title={`${r.size} · ${dict.currentCurve}: ${r.currentSharePct.toFixed(1)}%`}
-                    />
-                  </div>
-                  <div className="flex flex-col items-center justify-end h-full">
-                    <span className="mb-1 font-mono text-[10px] font-semibold text-primary tabular-nums">
-                      {r.recommendedSharePct.toFixed(1)}
-                    </span>
-                    <div
-                      className="w-4 rounded-t bg-primary transition-all"
-                      style={{ height: `${recHeight}px` }}
-                      title={`${r.size} · ${dict.recommendedCurve}: ${r.recommendedSharePct.toFixed(1)}%`}
-                    />
-                  </div>
-                </div>
-
-                <div className="w-full border-t border-border/70 pt-1.5">
-                  <div className="font-mono text-xs font-semibold text-foreground">
-                    {r.size}
-                  </div>
-                  <div
-                    className={`font-mono text-[10px] tabular-nums ${
-                      deltaPositive
-                        ? 'text-sky-700 font-medium'
-                        : deltaNegative
-                          ? 'text-rose-700 font-medium'
-                          : 'text-muted-foreground'
-                    }`}
-                  >
-                    {r.deltaPct >= 0 ? '+' : ''}
-                    {r.deltaPct.toFixed(1)}%
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+      <div
+        className="grid gap-3 pt-1"
+        style={{
+          gridTemplateColumns: 'repeat(auto-fit, minmax(128px, 1fr))',
+        }}
+      >
+        {group.rows.map((r) => (
+          <SizePieCard
+            key={r.size}
+            row={r}
+            sellOutLabel={dict.sellOutBarLabel}
+            remainingLabel={remainingLabel}
+            lang={lang}
+          />
+        ))}
       </div>
     </div>
+  );
+}
+
+function FinalSoldSizesBarChart({
+  verification,
+  scopeName,
+  lang,
+}: {
+  verification: FinalChartVerificationResult;
+  scopeName: string;
+  lang: Lang;
+}) {
+  const unitSuffix = lang === 'ru' ? 'шт.' : 'pz';
+  const {
+    passed,
+    bars,
+    reconciliationBars,
+    sizeBarsTotalSold,
+    shoesSold,
+    unmatchedSold,
+    extraSizesSold,
+    chartGrandTotalSold,
+    expectedRealTotalSold,
+    errors,
+  } = verification;
+
+  const allDisplayBars = [...bars, ...reconciliationBars];
+  const maxSold = Math.max(1, ...allDisplayBars.map((b) => b.sold));
+  const totalCols = allDisplayBars.length;
+
+  const getBarLabel = (size: string, kind: string) => {
+    if (kind === 'shoes') return lang === 'ru' ? 'Обувь' : 'Calz.';
+    if (kind === 'unmatched') return lang === 'ru' ? 'Вне зак.' : 'Extra';
+    if (size === 'Altre') return lang === 'ru' ? 'Проч.' : 'Altre';
+    return size;
+  };
+
+  return (
+    <section className="rounded-xl border border-border bg-card p-5 space-y-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="font-serif text-xl font-semibold text-foreground">
+            {lang === 'ru'
+              ? 'Итоговый отчет · Количество проданных размеров'
+              : 'Report Finale · Quantità Taglie Vendute'}
+          </h3>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {scopeName} ·{' '}
+            {lang === 'ru'
+              ? 'Шкала: U · 38 · XS · 40 · 42 · S · 44 · M · 46 · 48 · L · 50 · XL'
+              : 'Scala: U · 38 · XS · 40 · 42 · S · 44 · M · 46 · 48 · L · 50 · XL'}
+            {reconciliationBars.length > 0 &&
+              (lang === 'ru'
+                ? ' + Обувь и продажи без заказа'
+                : ' + Calzature e vendite fuori ordine')}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 text-xs font-mono tabular-nums">
+          <div className="text-muted-foreground">
+            {lang === 'ru' ? 'Размеры (U–XL):' : 'Taglie (U–XL):'}{' '}
+            <b className="text-foreground">
+              {sizeBarsTotalSold.toLocaleString('it-IT')} {unitSuffix}
+            </b>
+          </div>
+          <div className="text-muted-foreground">
+            {lang === 'ru' ? 'Итого продано:' : 'Totale venduto:'}{' '}
+            <b className="text-primary text-sm">
+              {chartGrandTotalSold.toLocaleString('it-IT')} {unitSuffix}
+            </b>
+          </div>
+        </div>
+      </div>
+
+      <div className="overflow-x-auto border-t border-border pt-4">
+        <div className="min-w-[740px]">
+          {/* Vertical Bar Chart */}
+          <div className="relative h-56 border-b border-border px-2 pt-7">
+            {/* Subtle horizontal reference gridlines */}
+            <div className="pointer-events-none absolute inset-x-2 bottom-0 top-7 flex flex-col justify-between">
+              <div className="border-t border-dashed border-border/50" />
+              <div className="border-t border-dashed border-border/50" />
+              <div className="border-t border-dashed border-border/50" />
+              <div />
+            </div>
+
+            <div
+              className="relative grid h-full items-end gap-1.5 sm:gap-2.5"
+              style={{
+                gridTemplateColumns: `repeat(${totalCols}, minmax(0, 1fr))`,
+              }}
+            >
+              {allDisplayBars.map((b, idx) => {
+                const heightPct = b.sold > 0 ? Math.max((b.sold / maxSold) * 100, 3) : 0;
+                const sharePct =
+                  chartGrandTotalSold > 0 ? (b.sold / chartGrandTotalSold) * 100 : 0;
+                const isFirstReconcile = idx === bars.length;
+
+                const barColorClass =
+                  b.sold === 0
+                    ? 'h-[2px] bg-muted-foreground/25'
+                    : b.kind === 'shoes' || b.kind === 'unmatched'
+                      ? 'bg-muted-foreground/55 group-hover:bg-muted-foreground/75'
+                      : b.kind === 'one_size'
+                        ? 'bg-primary/70 group-hover:bg-primary'
+                        : b.kind === 'alpha'
+                          ? 'bg-primary/85 group-hover:bg-primary'
+                          : 'bg-primary group-hover:opacity-90';
+
+                const tooltip =
+                  b.kind === 'unmatched'
+                    ? `${getBarLabel(b.size, b.kind)}: ${b.sold.toLocaleString('it-IT')} ${unitSuffix} (${sharePct.toFixed(1)}%)`
+                    : `${getBarLabel(b.size, b.kind)}: Sell-Out ${b.sold.toLocaleString('it-IT')} ${unitSuffix} · Sell-In ${b.sellIn.toLocaleString('it-IT')} ${unitSuffix} (${b.sellOutPct.toFixed(1)}%) · Quota ${sharePct.toFixed(1)}%`;
+
+                return (
+                  <div
+                    key={`${b.size}-${b.kind}`}
+                    className={`group flex h-full flex-col items-center justify-end ${
+                      isFirstReconcile ? 'border-l border-dashed border-border pl-1.5 sm:pl-2.5' : ''
+                    }`}
+                    title={tooltip}
+                  >
+                    <span className="mb-1 font-mono text-[11px] sm:text-xs font-bold tabular-nums text-foreground">
+                      {b.sold.toLocaleString('it-IT')}
+                    </span>
+                    <div
+                      className={`w-full max-w-[36px] rounded-t-md transition-all ${barColorClass}`}
+                      style={b.sold > 0 ? { height: `${heightPct}%` } : undefined}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* X-axis Size Labels & Share % */}
+          <div
+            className="grid gap-1.5 px-2 pt-2.5 text-center sm:gap-2.5"
+            style={{
+              gridTemplateColumns: `repeat(${totalCols}, minmax(0, 1fr))`,
+            }}
+          >
+            {allDisplayBars.map((b, idx) => {
+              const sharePct =
+                chartGrandTotalSold > 0 ? (b.sold / chartGrandTotalSold) * 100 : 0;
+              const isFirstReconcile = idx === bars.length;
+              return (
+                <div
+                  key={`${b.size}-${b.kind}`}
+                  className={`flex flex-col items-center ${
+                    isFirstReconcile ? 'border-l border-dashed border-border pl-1.5 sm:pl-2.5' : ''
+                  }`}
+                >
+                  <span className="font-mono text-xs sm:text-sm font-bold text-foreground">
+                    {getBarLabel(b.size, b.kind)}
+                  </span>
+                  <span className="mt-0.5 font-mono text-[10px] tabular-nums text-muted-foreground">
+                    {sharePct.toFixed(1)}%
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Legend & Verification Loop Readout */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-2.5 text-[11px] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-xs bg-primary/70" />
+            <span>{lang === 'ru' ? 'Единый (U)' : 'Taglia Unica (U)'}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-xs bg-primary" />
+            <span>{lang === 'ru' ? 'Числовые (38–50)' : 'Numeriche (38–50)'}</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-xs bg-primary/85" />
+            <span>{lang === 'ru' ? 'Буквенные (XS–XL)' : 'Alfanumeriche (XS–XL)'}</span>
+          </span>
+          {reconciliationBars.length > 0 && (
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-xs bg-muted-foreground/55" />
+              <span>
+                {lang === 'ru'
+                  ? 'Обувь и продажи вне заказа'
+                  : 'Calzature e vendite fuori ordine'}
+              </span>
+            </span>
+          )}
+        </div>
+
+        <div className="font-mono tabular-nums">
+          {passed ? (
+            <span className="text-emerald-700 font-medium">
+              ✓ {lang === 'ru' ? 'Сверка пройдена:' : 'Loop verifica venduto:'}{' '}
+              {sizeBarsTotalSold.toLocaleString('it-IT')} (U–XL)
+              {shoesSold > 0 ? ` + ${shoesSold.toLocaleString('it-IT')} (Calz.)` : ''}
+              {extraSizesSold > 0 ? ` + ${extraSizesSold.toLocaleString('it-IT')} (Altre)` : ''}
+              {unmatchedSold > 0 ? ` + ${unmatchedSold.toLocaleString('it-IT')} (Extra)` : ''}
+              {' = '}
+              <b>{chartGrandTotalSold.toLocaleString('it-IT')}</b> {unitSuffix}
+              {' ≡ '}
+              {expectedRealTotalSold.toLocaleString('it-IT')} {unitSuffix}
+            </span>
+          ) : (
+            <span className="text-destructive font-medium">
+              {errors.join(' | ')}
+            </span>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -276,6 +634,31 @@ export function SizeCurveOptimizer({
         isLineFiltered
       ),
     [selectedStoresList, items, macroFilter, scaleFilter, isLineFiltered]
+  );
+
+  const pieVerification = useMemo(
+    () =>
+      verifySizeCurvePies(
+        visibleGroups,
+        scaleFilter === 'all' ? scopeIntegrity : undefined
+      ),
+    [visibleGroups, scaleFilter, scopeIntegrity]
+  );
+
+  const expectedStoreSoldTotal = useMemo(() => {
+    if (isLineFiltered || macroFilter !== 'all' || scaleFilter !== 'all') {
+      return undefined;
+    }
+    return selectedStoresList.reduce((s, st) => s + st.soldTotal, 0);
+  }, [isLineFiltered, macroFilter, scaleFilter, selectedStoresList]);
+
+  const finalChartVerification = useMemo(
+    () =>
+      verifyFinalSoldChart(visibleGroups, scopeIntegrity, {
+        checkScopeMatch: scaleFilter === 'all',
+        expectedStoreSoldTotal,
+      }),
+    [visibleGroups, scopeIntegrity, scaleFilter, expectedStoreSoldTotal]
   );
 
   useEffect(() => {
@@ -447,10 +830,13 @@ export function SizeCurveOptimizer({
           </div>
         </div>
 
-        {/* Loop di verifica integrità dati Sell-In / Sell-Out reali */}
+        {/* Loop di verifica integrità dati Sell-In / Sell-Out reali, torte e report finale */}
         <div
           className={`mt-4 rounded-lg border px-3.5 py-2.5 text-xs ${
-            !scopeIntegrity.passed || (exportVerification && !exportVerification.passed)
+            !scopeIntegrity.passed ||
+            !pieVerification.passed ||
+            !finalChartVerification.passed ||
+            (exportVerification && !exportVerification.passed)
               ? 'border-destructive/40 bg-destructive/10 text-destructive'
               : scopeIntegrity.partialSizeStores.length > 0
                 ? 'border-amber-500/35 bg-amber-500/8 text-foreground'
@@ -459,7 +845,10 @@ export function SizeCurveOptimizer({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-medium">
-              {!scopeIntegrity.passed || (exportVerification && !exportVerification.passed) ? (
+              {!scopeIntegrity.passed ||
+              !pieVerification.passed ||
+              !finalChartVerification.passed ||
+              (exportVerification && !exportVerification.passed) ? (
                 <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
               ) : (
                 <ShieldCheck
@@ -471,13 +860,15 @@ export function SizeCurveOptimizer({
                 />
               )}
               <span>
-                {!scopeIntegrity.passed
+                {!scopeIntegrity.passed ||
+                !pieVerification.passed ||
+                !finalChartVerification.passed
                   ? lang === 'ru'
-                    ? 'Ошибка проверки целостности данных Sell-Out'
-                    : 'Anomalia rilevata nel loop di verifica dati Sell-Out'
+                    ? 'Ошибка проверки целостности данных Sell-Out / диаграмм'
+                    : 'Anomalia rilevata nel loop di verifica dati Sell-Out, torte o report finale'
                   : lang === 'ru'
-                    ? 'Проверка реальных данных Sell-In / Sell-Out пройдена'
-                    : 'Loop verifica dati reali Sell-In / Sell-Out superato'}
+                    ? `Проверка данных и диаграмм пройдена (${pieVerification.totalPiesChecked} диаграмм · ${finalChartVerification.chartGrandTotalSold.toLocaleString('it-IT')} шт.)`
+                    : `Loop verifica dati reali, ${pieVerification.totalPiesChecked} torte e totale venduto (${finalChartVerification.chartGrandTotalSold.toLocaleString('it-IT')} pz) superato`}
               </span>
             </div>
 
@@ -501,16 +892,22 @@ export function SizeCurveOptimizer({
                   )
                 </>
               )}{' '}
-              · {lang === 'ru' ? 'Остаток' : 'Giacenza'}{' '}
+              · {lang === 'ru' ? 'Остаток' : 'Rimanenze'}{' '}
               <b className="text-foreground">
-                {scopeIntegrity.totalStock.toLocaleString('it-IT')}
+                {pieVerification.totalStock.toLocaleString('it-IT')}
               </b>
             </div>
           </div>
 
-          {scopeIntegrity.errors.length > 0 && (
+          {(scopeIntegrity.errors.length > 0 ||
+            pieVerification.errors.length > 0 ||
+            finalChartVerification.errors.length > 0) && (
             <ul className="mt-1.5 list-disc pl-5 text-[11px] text-destructive">
-              {scopeIntegrity.errors.map((err, i) => (
+              {[
+                ...scopeIntegrity.errors,
+                ...pieVerification.errors,
+                ...finalChartVerification.errors,
+              ].map((err, i) => (
                 <li key={i}>{err}</li>
               ))}
             </ul>
@@ -841,6 +1238,12 @@ export function SizeCurveOptimizer({
               </section>
             );
           })}
+
+          <FinalSoldSizesBarChart
+            verification={finalChartVerification}
+            scopeName={scopeName}
+            lang={lang}
+          />
         </div>
       )}
     </div>

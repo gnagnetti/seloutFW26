@@ -1156,6 +1156,309 @@ export function verifyScopeSellOutIntegrity(
   };
 }
 
+export interface PieVerificationResult {
+  passed: boolean;
+  totalPiesChecked: number;
+  totalSellIn: number;
+  totalSold: number;
+  totalStock: number;
+  errors: string[];
+}
+
+export function verifySizeCurvePies(
+  groups: SizeCurveGroup[],
+  scopeIntegrity?: ScopeVerificationResult
+): PieVerificationResult {
+  const errors: string[] = [];
+  let totalPiesChecked = 0;
+  let grandSellIn = 0;
+  let grandSold = 0;
+  let grandStock = 0;
+
+  for (const group of groups) {
+    let groupSellIn = 0;
+    let groupSold = 0;
+    let groupStock = 0;
+
+    for (const row of group.rows) {
+      totalPiesChecked += 1;
+      const pieSold = row.sold;
+      const pieRemaining = Math.max(row.sellIn - row.sold, 0);
+
+      if (row.stock !== pieRemaining) {
+        errors.push(
+          `${group.macroCategory} ${row.size}: giacenza tabella (${row.stock}) != rimanenze torta (${pieRemaining})`
+        );
+      }
+
+      if (row.sold <= row.sellIn) {
+        if (pieSold + pieRemaining !== row.sellIn) {
+          errors.push(
+            `${group.macroCategory} ${row.size}: Venduto (${pieSold}) + Rimanenze (${pieRemaining}) != Sell-In (${row.sellIn})`
+          );
+        }
+      } else {
+        if (pieRemaining !== 0 || row.excessUnits < pieSold - row.sellIn) {
+          errors.push(
+            `${group.macroCategory} ${row.size}: eccedenza venduto su torta (${pieSold - row.sellIn}) > excessUnits (${row.excessUnits})`
+          );
+        }
+      }
+
+      const ratio =
+        row.sellIn > 0
+          ? Math.min(Math.max(row.sold / row.sellIn, 0), 1)
+          : row.sold > 0
+            ? 1
+            : 0;
+      const redDeg = ratio * 360;
+      const grayDeg = 360 - redDeg;
+      if (Math.abs(redDeg + grayDeg - 360) > 0.001) {
+        errors.push(
+          `${group.macroCategory} ${row.size}: somma angoli torta (${(redDeg + grayDeg).toFixed(2)}°) != 360°`
+        );
+      }
+
+      const expectedPct =
+        row.sellIn > 0 ? (row.sold / row.sellIn) * 100 : row.sold > 0 ? 100 : 0;
+      if (Math.abs(row.sellOutPct - expectedPct) > 0.01) {
+        errors.push(
+          `${group.macroCategory} ${row.size}: Sell-Out % (${row.sellOutPct.toFixed(2)}) != atteso (${expectedPct.toFixed(2)})`
+        );
+      }
+
+      groupSellIn += row.sellIn;
+      groupSold += pieSold;
+      groupStock += pieRemaining;
+    }
+
+    if (groupSellIn !== group.totalSellIn) {
+      errors.push(
+        `${group.macroCategory} (${group.scale}): somma Sell-In torte (${groupSellIn}) != totale gruppo (${group.totalSellIn})`
+      );
+    }
+    if (groupSold !== group.totalSold) {
+      errors.push(
+        `${group.macroCategory} (${group.scale}): somma Sell-Out torte (${groupSold}) != totale gruppo (${group.totalSold})`
+      );
+    }
+    if (groupStock !== group.totalStock) {
+      errors.push(
+        `${group.macroCategory} (${group.scale}): somma Rimanenze torte (${groupStock}) != totale gruppo (${group.totalStock})`
+      );
+    }
+
+    grandSellIn += groupSellIn;
+    grandSold += groupSold;
+    grandStock += groupStock;
+  }
+
+  if (scopeIntegrity) {
+    if (grandSellIn !== scopeIntegrity.totalSellIn) {
+      errors.push(
+        `Totale Sell-In torte (${grandSellIn}) != Sell-In ambito (${scopeIntegrity.totalSellIn})`
+      );
+    }
+    if (grandSold !== scopeIntegrity.totalMatchedSellOut) {
+      errors.push(
+        `Totale Sell-Out torte (${grandSold}) != Sell-Out ambito (${scopeIntegrity.totalMatchedSellOut})`
+      );
+    }
+    if (grandStock > scopeIntegrity.totalStock) {
+      errors.push(
+        `Totale Rimanenze torte (${grandStock}) > Giacenza SKU ambito (${scopeIntegrity.totalStock})`
+      );
+    }
+  }
+
+  return {
+    passed: errors.length === 0,
+    totalPiesChecked,
+    totalSellIn: grandSellIn,
+    totalSold: grandSold,
+    totalStock: grandStock,
+    errors,
+  };
+}
+
+export const FINAL_SOLD_SIZE_ORDER = [
+  'U',
+  '38',
+  'XS',
+  '40',
+  '42',
+  'S',
+  '44',
+  'M',
+  '46',
+  '48',
+  'L',
+  '50',
+  'XL',
+] as const;
+
+export interface FinalSoldBarItem {
+  size: string;
+  sold: number;
+  sellIn: number;
+  sellOutPct: number;
+  kind: 'one_size' | 'numeric' | 'alpha' | 'shoes' | 'unmatched';
+}
+
+export interface FinalChartVerificationResult {
+  passed: boolean;
+  bars: FinalSoldBarItem[];
+  reconciliationBars: FinalSoldBarItem[];
+  sizeBarsTotalSold: number;
+  shoesSold: number;
+  unmatchedSold: number;
+  extraSizesSold: number;
+  chartGrandTotalSold: number;
+  expectedRealTotalSold: number;
+  errors: string[];
+}
+
+export function verifyFinalSoldChart(
+  groups: SizeCurveGroup[],
+  scopeIntegrity: ScopeVerificationResult,
+  options?: {
+    checkScopeMatch?: boolean;
+    expectedStoreSoldTotal?: number;
+  }
+): FinalChartVerificationResult {
+  const checkScopeMatch = options?.checkScopeMatch ?? true;
+  const targetSet = new Set<string>(FINAL_SOLD_SIZE_ORDER);
+  const soldBySize = new Map<string, number>();
+  const sellInBySize = new Map<string, number>();
+
+  for (const sz of FINAL_SOLD_SIZE_ORDER) {
+    soldBySize.set(sz, 0);
+    sellInBySize.set(sz, 0);
+  }
+
+  let groupsTotalSold = 0;
+  let extraSizesSold = 0;
+  let extraSizesSellIn = 0;
+  let shoesSold = 0;
+  let shoesSellIn = 0;
+
+  for (const grp of groups) {
+    groupsTotalSold += grp.totalSold;
+    if (grp.scale === 'shoes') {
+      shoesSold += grp.totalSold;
+      shoesSellIn += grp.totalSellIn;
+      continue;
+    }
+
+    for (const row of grp.rows) {
+      const sz = row.size.trim().toUpperCase() || 'U';
+      if (targetSet.has(sz)) {
+        soldBySize.set(sz, (soldBySize.get(sz) ?? 0) + row.sold);
+        sellInBySize.set(sz, (sellInBySize.get(sz) ?? 0) + row.sellIn);
+      } else {
+        extraSizesSold += row.sold;
+        extraSizesSellIn += row.sellIn;
+      }
+    }
+  }
+
+  const getKind = (sz: string): FinalSoldBarItem['kind'] => {
+    if (sz === 'U') return 'one_size';
+    if (sz === 'XS' || sz === 'S' || sz === 'M' || sz === 'L' || sz === 'XL') {
+      return 'alpha';
+    }
+    return 'numeric';
+  };
+
+  const bars: FinalSoldBarItem[] = FINAL_SOLD_SIZE_ORDER.map((sz) => {
+    const sold = soldBySize.get(sz) ?? 0;
+    const sellIn = sellInBySize.get(sz) ?? 0;
+    return {
+      size: sz,
+      sold,
+      sellIn,
+      sellOutPct: sellIn > 0 ? (sold / sellIn) * 100 : sold > 0 ? 100 : 0,
+      kind: getKind(sz),
+    };
+  });
+
+  const sizeBarsTotalSold = bars.reduce((s, b) => s + b.sold, 0);
+  const unmatchedSold = scopeIntegrity.totalUnmatchedSellOut;
+
+  const reconciliationBars: FinalSoldBarItem[] = [];
+  if (shoesSold > 0) {
+    reconciliationBars.push({
+      size: 'Calz.',
+      sold: shoesSold,
+      sellIn: shoesSellIn,
+      sellOutPct: shoesSellIn > 0 ? (shoesSold / shoesSellIn) * 100 : 100,
+      kind: 'shoes',
+    });
+  }
+  if (extraSizesSold > 0) {
+    reconciliationBars.push({
+      size: 'Altre',
+      sold: extraSizesSold,
+      sellIn: extraSizesSellIn,
+      sellOutPct: extraSizesSellIn > 0 ? (extraSizesSold / extraSizesSellIn) * 100 : 100,
+      kind: 'numeric',
+    });
+  }
+  if (unmatchedSold > 0) {
+    reconciliationBars.push({
+      size: 'Extra',
+      sold: unmatchedSold,
+      sellIn: 0,
+      sellOutPct: 0,
+      kind: 'unmatched',
+    });
+  }
+
+  const matchedFromChart = sizeBarsTotalSold + extraSizesSold + shoesSold;
+  const chartGrandTotalSold = matchedFromChart + unmatchedSold;
+  const expectedRealTotalSold = checkScopeMatch
+    ? scopeIntegrity.totalRealSellOut
+    : groupsTotalSold + unmatchedSold;
+
+  const errors: string[] = [];
+  if (matchedFromChart !== groupsTotalSold) {
+    errors.push(
+      `Somma barre abbinate (${matchedFromChart}) != totale gruppi visibili (${groupsTotalSold})`
+    );
+  }
+  if (checkScopeMatch && matchedFromChart !== scopeIntegrity.totalMatchedSellOut) {
+    errors.push(
+      `Somma barre abbinate (${matchedFromChart}) != Sell-Out abbinato ambito (${scopeIntegrity.totalMatchedSellOut})`
+    );
+  }
+  if (chartGrandTotalSold !== expectedRealTotalSold) {
+    errors.push(
+      `Totale grafico finale (${chartGrandTotalSold}) != totale pezzi venduti reali (${expectedRealTotalSold})`
+    );
+  }
+  if (
+    options?.expectedStoreSoldTotal !== undefined &&
+    chartGrandTotalSold !== options.expectedStoreSoldTotal
+  ) {
+    errors.push(
+      `Totale grafico finale (${chartGrandTotalSold}) != somma soldTotal negozi (${options.expectedStoreSoldTotal})`
+    );
+  }
+
+  return {
+    passed: errors.length === 0,
+    bars,
+    reconciliationBars,
+    sizeBarsTotalSold,
+    shoesSold,
+    unmatchedSold,
+    extraSizesSold,
+    chartGrandTotalSold,
+    expectedRealTotalSold,
+    errors,
+  };
+}
+
 function parseSemicolonCsvRow(line: string): string[] {
   const cols: string[] = [];
   let cur = '';

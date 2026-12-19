@@ -518,6 +518,9 @@ export function parseSellOutRows(rawRows: unknown[][]): ParsedSellOutLine[] {
 
   for (let i = 0; i < Math.min(rows.length, 20); i++) {
     const cols = rows[i].map((c) => c.toLowerCase());
+    if (cols.some((c) => c.includes('номенклатура.марка') || c.includes('номенклатура.группа'))) {
+      continue;
+    }
     const hasStyle = cols.some(
       (c) =>
         c.includes('style') ||

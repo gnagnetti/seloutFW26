@@ -50,8 +50,8 @@ import { t } from './utils/i18n';
 import { exportCatalogPdf } from './utils/pdfExport';
 
 const CUSTOM_GROUPS_KEY = 'ls-fw26-custom-store-groups-v1';
-const OVERRIDES_KEY = 'ls-fw26-store-overrides-v13';
-const STALE_OVERRIDE_KEYS = ['ls-fw26-store-overrides-v12', 'ls-fw26-store-overrides-v11', 'ls-fw26-store-overrides-v10', 'ls-fw26-store-overrides-v9', 'ls-fw26-store-overrides-v8', 'ls-fw26-store-overrides-v7', 'ls-fw26-store-overrides-v6', 'ls-fw26-store-overrides-v5', 'ls-fw26-store-overrides-v4', 'ls-fw26-store-overrides-v3', 'ls-fw26-store-overrides-v2', 'ls-fw26-sellout-overrides-v1'];
+const OVERRIDES_KEY = 'ls-fw26-store-overrides-v23';
+const STALE_OVERRIDE_KEYS = ['ls-fw26-store-overrides-v22', 'ls-fw26-store-overrides-v21', 'ls-fw26-store-overrides-v20', 'ls-fw26-store-overrides-v19', 'ls-fw26-store-overrides-v18', 'ls-fw26-store-overrides-v17', 'ls-fw26-store-overrides-v16', 'ls-fw26-store-overrides-v15', 'ls-fw26-store-overrides-v14', 'ls-fw26-store-overrides-v13', 'ls-fw26-store-overrides-v12', 'ls-fw26-store-overrides-v11', 'ls-fw26-store-overrides-v10', 'ls-fw26-store-overrides-v9', 'ls-fw26-store-overrides-v8', 'ls-fw26-store-overrides-v7', 'ls-fw26-store-overrides-v6', 'ls-fw26-store-overrides-v5', 'ls-fw26-store-overrides-v4', 'ls-fw26-store-overrides-v3', 'ls-fw26-store-overrides-v2', 'ls-fw26-sellout-overrides-v1'];
 
 interface StoreOverridesV2 {
   ordersByStore?: Record<string, ParsedJoorOrderRow[]>;
